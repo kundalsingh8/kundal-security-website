@@ -1,0 +1,451 @@
+"""Shared configuration, HTML shell, navigation, footer, and JSON-LD helpers."""
+from __future__ import annotations
+import html
+import json
+
+SITE = {
+    "domain": "https://kundalsecurity.com",
+    "brand_short": "Kundal Security",
+    "legal_name": "Kundal Integrated Security Pvt. Ltd.",
+    "tagline": "PSARA-Compliant Security & Facility Services in Maharashtra",
+    "cin": "U74999MH2018PTC309528",
+    "founded": "2018",
+    "experience_years": "8+ Years",
+    # TODO: Replace with Kundal Integrated Security Pvt. Ltd.'s verified Maharashtra PSARA License No.
+    # (Do not reuse another entity's license number.)
+    "psara_label": "PSARA Licensed — Maharashtra",
+    "phone_sales": "+91 98920 77653",
+    "phone_sales_href": "+919892077653",
+    "phone_sales_wa": "919892077653",
+    "phone_ops": "+91 75063 61967",
+    "phone_ops_href": "+917506361967",
+    "email_sales": "contact@kundalsecurity.com",
+    "email_hr": "hr@kundalsecurity.com",
+    "hq_address": "R-73, 1st Floor, RNA Arcade, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053",
+    "branch_address": "B1/1401, Bldg No. 3, Sector-7, Vama Paradise, Rustomjee Global City, Virar West, Maharashtra 401303",
+    "google_rating": "4.9",
+    "google_reviews": "13",
+    "today": "2026-12-21",
+    "starting_rate": "₹16,500",
+    "og_image": "https://kundalsecurity.com/assets/images/og-kundal-security.jpg",
+}
+
+CHECK_SVG = (
+    '<svg class="check-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" '
+    'aria-hidden="true"><path d="M16.6 5.5L8.2 13.9L4 9.7" stroke="currentColor" '
+    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+
+ARROW_SVG = (
+    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+    '<path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+
+
+def esc(text: str) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def local_business_schema() -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "SecurityService",
+        "@id": f"{SITE['domain']}/#organization",
+        "name": SITE["legal_name"],
+        "alternateName": SITE["brand_short"],
+        "url": SITE["domain"] + "/",
+        "logo": f"{SITE['domain']}/assets/images/favicon.svg",
+        "image": SITE["og_image"],
+        "telephone": SITE["phone_sales_href"],
+        "email": SITE["email_sales"],
+        "foundingDate": "2018-05-17",
+        "priceRange": "₹₹",
+        "description": (
+            "PSARA-compliant private security guard services, residential society security, "
+            "corporate office guarding, industrial security, AI-enabled CCTV monitoring, "
+            "and facility management across Mumbai and Maharashtra."
+        ),
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "R-73, 1st Floor, RNA Arcade, Lokhandwala Complex, Andheri West",
+            "addressLocality": "Mumbai",
+            "addressRegion": "Maharashtra",
+            "postalCode": "400053",
+            "addressCountry": "IN",
+        },
+        "areaServed": [
+            {"@type": "City", "name": "Mumbai"},
+            {"@type": "AdministrativeArea", "name": "Andheri West, Mumbai"},
+            {"@type": "City", "name": "Thane"},
+            {"@type": "City", "name": "Navi Mumbai"},
+            {"@type": "City", "name": "Vasai-Virar"},
+            {"@type": "City", "name": "Bhiwandi"},
+            {"@type": "City", "name": "Pune"},
+            {"@type": "State", "name": "Maharashtra"},
+        ],
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59",
+            }
+        ],
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": SITE["phone_sales_href"],
+                "contactType": "sales",
+                "areaServed": "IN",
+                "availableLanguage": ["English", "Hindi", "Marathi"],
+            },
+            {
+                "@type": "ContactPoint",
+                "telephone": SITE["phone_ops_href"],
+                "contactType": "customer support",
+                "areaServed": "IN",
+                "availableLanguage": ["English", "Hindi", "Marathi"],
+            },
+        ],
+    }
+
+
+def breadcrumb_schema(items: list[tuple[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "name": name,
+                "item": SITE["domain"] + path,
+            }
+            for i, (name, path) in enumerate(items)
+        ],
+    }
+
+
+def faq_schema(faqs: list[tuple[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in faqs
+        ],
+    }
+
+
+def service_schema(name: str, description: str, path: str, area: str = "Mumbai, Maharashtra") -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": name,
+        "description": description,
+        "url": SITE["domain"] + path,
+        "provider": {"@id": f"{SITE['domain']}/#organization"},
+        "areaServed": area,
+        "serviceType": name,
+    }
+
+
+def render_faqs(faqs: list[tuple[str, str]]) -> str:
+    items = []
+    for idx, (q, a) in enumerate(faqs):
+        open_attr = " open" if idx == 0 else ""
+        items.append(
+            f'<details class="faq-item"{open_attr}>'
+            f"<summary>{esc(q)}</summary>"
+            f'<div class="faq-item__body"><p>{esc(a)}</p></div>'
+            f"</details>"
+        )
+    return f'<div class="faq-list">{"".join(items)}</div>'
+
+
+def render_breadcrumbs(items: list[tuple[str, str]]) -> str:
+    parts = []
+    for i, (name, path) in enumerate(items):
+        if i == len(items) - 1:
+            parts.append(f'<span aria-current="page">{esc(name)}</span>')
+        else:
+            parts.append(f'<a href="{esc(path)}">{esc(name)}</a><span aria-hidden="true">/</span>')
+    return f'<nav class="breadcrumbs" aria-label="Breadcrumb">{"".join(parts)}</nav>'
+
+
+def render_cta_band(
+    title: str = "Need Verified Security Guards Deployed Quickly?",
+    subtitle: str = "Book a free on-site risk assessment in Mumbai, Thane, Virar, or Pune. Receive a transparent, compliance-ready proposal within 24 hours.",
+) -> str:
+    wa_text = "Hello%20Kundal%20Integrated%20Security%2C%20I%20need%20a%20security%20quote%20for%20my%20premises."
+    return f"""
+<section class="cta-band" aria-label="Request a security quote">
+  <div class="container cta-band__inner">
+    <div>
+      <span class="eyebrow" style="color:var(--brass-500);">24/7 Operations Desk</span>
+      <h2>{esc(title)}</h2>
+      <p>{esc(subtitle)}</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn btn--primary" href="/contact-us/">Request Free Site Survey</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/{SITE['phone_sales_wa']}?text={wa_text}" target="_blank" rel="noopener noreferrer">WhatsApp Now</a>
+      <a class="btn btn--outline-light tabular" href="tel:{SITE['phone_sales_href']}">Call {esc(SITE['phone_sales'])}</a>
+    </div>
+  </div>
+</section>
+"""
+
+
+def render_header(active: str = "") -> str:
+    def cur(key: str) -> str:
+        return ' aria-current="page"' if active == key else ""
+
+    return f"""
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__left">
+      <span>{esc(SITE['psara_label'])}</span>
+      <span class="topbar__sep" aria-hidden="true">|</span>
+      <span>CIN: <span class="tabular">{esc(SITE['cin'])}</span></span>
+    </div>
+    <div class="topbar__right">
+      <a href="mailto:{esc(SITE['email_sales'])}">{esc(SITE['email_sales'])}</a>
+      <span class="topbar__sep" aria-hidden="true">|</span>
+      <a class="tabular" href="tel:{SITE['phone_ops_href']}">Ops: {esc(SITE['phone_ops'])}</a>
+      <span class="topbar__sep" aria-hidden="true">|</span>
+      <a class="tabular" href="tel:{SITE['phone_sales_href']}">Sales: {esc(SITE['phone_sales'])}</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="Kundal Integrated Security Home">
+      <img class="brand__logo" src="/assets/images/favicon.svg" alt="Kundal Integrated Security emblem" width="40" height="40">
+      <span class="brand__text">
+        <span class="brand__name">Kundal Security</span>
+        <span class="brand__sub">Integrated Pvt. Ltd.</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__item">
+        <a class="nav__link" href="/services/"{cur('services')}>Services ▾</a>
+        <div class="nav__dropdown" role="menu">
+          <div class="nav__dropdown-label">Guarding Services</div>
+          <a href="/services/security-services/residential-security-guards/">Residential Society Guards</a>
+          <a href="/services/security-services/corporate-office-security/">Corporate &amp; Office Security</a>
+          <a href="/services/security-services/industrial-warehouse-security/">Industrial &amp; Warehouse Security</a>
+          <a href="/services/security-services/construction-site-security/">Construction Site Security</a>
+          <a href="/services/security-services/event-security-crowd-management/">Event Security &amp; Crowd Control</a>
+          <div class="nav__dropdown-label">Technology &amp; Facility</div>
+          <a href="/services/surveillance-technology/">AI CCTV &amp; Access Control</a>
+          <a href="/services/facility-management-support/">Facility Management &amp; Housekeeping</a>
+          <a href="/services/" style="font-weight:700;color:var(--navy-900);border-top:1px solid var(--border);margin-top:0.3rem;padding-top:0.65rem;">View All Services →</a>
+        </div>
+      </div>
+
+      <div class="nav__item">
+        <a class="nav__link" href="/locations/"{cur('locations')}>Locations ▾</a>
+        <div class="nav__dropdown" role="menu">
+          <a href="/locations/security-services-in-mumbai/">Mumbai (All Suburbs)</a>
+          <a href="/locations/security-services-in-andheri-west/">Andheri West &amp; Lokhandwala HQ</a>
+          <a href="/locations/security-services-in-virar/">Virar, Vasai &amp; Nalasopara</a>
+          <a href="/locations/security-services-in-thane/">Thane &amp; Bhiwandi</a>
+          <a href="/locations/security-services-in-pune/">Pune</a>
+          <a href="/locations/" style="font-weight:700;color:var(--navy-900);border-top:1px solid var(--border);margin-top:0.3rem;padding-top:0.65rem;">All Maharashtra Locations →</a>
+        </div>
+      </div>
+
+      <a class="nav__link" href="/about/"{cur('about')}>About</a>
+      <a class="nav__link" href="/blog/"{cur('blog')}>Guides</a>
+      <a class="nav__link nav__link--jobs" href="/jobs/"{cur('jobs')}>Careers</a>
+      <a class="nav__link" href="/contact-us/"{cur('contact')}>Contact</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--outline btn--sm tabular" href="tel:{SITE['phone_sales_href']}">Call Us</a>
+      <a class="btn btn--primary btn--sm" href="/contact-us/">Get Free Quote</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="/services/">Services</a>
+    <a class="mobile-drawer__sub" href="/services/security-services/residential-security-guards/">Residential Society Guards</a>
+    <a class="mobile-drawer__sub" href="/services/security-services/corporate-office-security/">Corporate &amp; Office Security</a>
+    <a class="mobile-drawer__sub" href="/services/security-services/industrial-warehouse-security/">Industrial &amp; Warehouse</a>
+    <a class="mobile-drawer__sub" href="/services/security-services/construction-site-security/">Construction Site Security</a>
+    <a class="mobile-drawer__sub" href="/services/security-services/event-security-crowd-management/">Event Security &amp; Bouncers</a>
+    <a class="mobile-drawer__sub" href="/services/surveillance-technology/">AI CCTV &amp; Access Control</a>
+    <a class="mobile-drawer__sub" href="/services/facility-management-support/">Facility Management</a>
+    <a href="/locations/">Locations (Mumbai, Virar, Thane, Pune)</a>
+    <a href="/about/">About Kundal Security</a>
+    <a href="/blog/">Pricing &amp; Compliance Guides</a>
+    <a href="/jobs/">Careers / Guard Jobs</a>
+    <a href="/contact-us/">Contact Us</a>
+    <div class="mobile-drawer__cta">
+      <a class="btn btn--primary" href="/contact-us/">Request a Free Site Survey</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/{SITE['phone_sales_wa']}" target="_blank" rel="noopener noreferrer">WhatsApp Sales ({esc(SITE['phone_sales'])})</a>
+    </div>
+  </nav>
+</header>
+"""
+
+
+def render_footer() -> str:
+    return f"""
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:1rem;">
+          <img class="brand__logo" src="/assets/images/favicon.svg" alt="Kundal Security Shield" width="38" height="38">
+          <span class="brand__text">
+            <span class="brand__name" style="color:#fff;">Kundal Security</span>
+            <span class="brand__sub" style="color:#a9b6c9;">Integrated Security Pvt. Ltd.</span>
+          </span>
+        </div>
+        <p style="color:#a9b6c9;max-width:340px;font-size:0.9rem;line-height:1.6;">
+          Verified private security guards, AI-enabled CCTV monitoring, and facility management across Mumbai and Maharashtra since 2018.
+        </p>
+        <p style="color:#d6dfeb;font-size:0.86rem;margin-top:0.9rem;">
+          <strong>Head Office:</strong> {esc(SITE['hq_address'])}
+        </p>
+        <p style="color:#a9b6c9;font-size:0.84rem;margin-top:0.5rem;">
+          <strong>Virar Branch:</strong> {esc(SITE['branch_address'])}
+        </p>
+      </div>
+
+      <div>
+        <div class="footer__heading">Security Services</div>
+        <ul class="footer-links">
+          <li><a href="/services/security-services/residential-security-guards/">Residential Society Guards</a></li>
+          <li><a href="/services/security-services/corporate-office-security/">Corporate &amp; Office Security</a></li>
+          <li><a href="/services/security-services/industrial-warehouse-security/">Industrial &amp; Warehouse Security</a></li>
+          <li><a href="/services/security-services/construction-site-security/">Construction Site Security</a></li>
+          <li><a href="/services/security-services/event-security-crowd-management/">Event Security &amp; Crowd Control</a></li>
+          <li><a href="/services/surveillance-technology/">AI CCTV &amp; Access Control</a></li>
+          <li><a href="/services/facility-management-support/">Facility Management</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__heading">Locations &amp; Guides</div>
+        <ul class="footer-links">
+          <li><a href="/locations/security-services-in-mumbai/">Security Services in Mumbai</a></li>
+          <li><a href="/locations/security-services-in-andheri-west/">Andheri West &amp; Lokhandwala</a></li>
+          <li><a href="/locations/security-services-in-virar/">Virar, Vasai &amp; Nalasopara</a></li>
+          <li><a href="/locations/security-services-in-thane/">Thane &amp; Bhiwandi</a></li>
+          <li><a href="/locations/security-services-in-pune/">Pune</a></li>
+          <li><a href="/blog/security-guard-cost-mumbai/">Guard Cost Guide (Mumbai)</a></li>
+          <li><a href="/blog/how-to-choose-psara-security-agency-mumbai/">PSARA Verification Checklist</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__heading">Contact &amp; Careers</div>
+        <ul class="footer-links">
+          <li><a class="tabular" href="tel:{SITE['phone_sales_href']}">Sales: {esc(SITE['phone_sales'])}</a></li>
+          <li><a class="tabular" href="tel:{SITE['phone_ops_href']}">Ops: {esc(SITE['phone_ops'])}</a></li>
+          <li><a href="mailto:{esc(SITE['email_sales'])}">{esc(SITE['email_sales'])}</a></li>
+          <li><a href="mailto:{esc(SITE['email_hr'])}">HR: {esc(SITE['email_hr'])}</a></li>
+          <li style="padding-top:0.4rem;"><a href="/about/">About Company</a></li>
+          <li><a href="/jobs/">Job Openings (Careers)</a></li>
+          <li><a href="/contact-us/">Request a Free Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 {esc(SITE['legal_name'])} · CIN {esc(SITE['cin'])}. All rights reserved.</span>
+      <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-of-use/">Terms of Use</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-action-bar" aria-label="Quick contact actions">
+  <a class="btn btn--dark btn--sm tabular" href="tel:{SITE['phone_sales_href']}">Call Now</a>
+  <a class="btn btn--whatsapp btn--sm" href="https://wa.me/{SITE['phone_sales_wa']}?text=Hello%20Kundal%20Integrated%20Security%2C%20I%20would%20like%20a%20quote." target="_blank" rel="noopener noreferrer">WhatsApp Quote</a>
+</div>
+"""
+
+
+def render_page(
+    *,
+    path: str,
+    title: str,
+    description: str,
+    body_html: str,
+    active_nav: str = "",
+    schemas: list[dict] | None = None,
+    og_image: str | None = None,
+    og_type: str = "website",
+    preload_image: str | None = None,
+) -> str:
+    canonical = SITE["domain"] + path
+    img = og_image or SITE["og_image"]
+    all_schemas = [local_business_schema()] + (schemas or [])
+    schema_tags = "\n".join(
+        f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
+        for s in all_schemas
+    )
+    preload_tag = (
+        f'<link rel="preload" as="image" href="{esc(preload_image)}" type="image/webp">'
+        if preload_image
+        else ""
+    )
+
+    return f"""<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="canonical" href="{esc(canonical)}">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="{esc(og_type)}">
+  <meta property="og:site_name" content="{esc(SITE['legal_name'])}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:image" content="{esc(img)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{esc(img)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  {preload_tag}
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  {schema_tags}
+</head>
+<body>
+{render_header(active_nav)}
+<main id="main-content">
+{body_html}
+</main>
+{render_footer()}
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
+"""

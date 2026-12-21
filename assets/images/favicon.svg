@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Kundal Integrated Security Shield">
+  <rect width="64" height="64" rx="14" fill="#0F1B2D"/>
+  <path d="M32 10L50 17.5V31.5C50 43.2 42.1 51.8 32 55C21.9 51.8 14 43.2 14 31.5V17.5L32 10Z" fill="#182940" stroke="#C5963C" stroke-width="2.5"/>
+  <path d="M24 22V42M24 32L37 22M29.5 28L39.5 42" stroke="#F6F5F1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="18" r="2.2" fill="#C5963C"/>
+</svg>
