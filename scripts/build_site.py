@@ -42,7 +42,7 @@ SERVICES_DATA = [
         "cat": "Guarding Services",
         "title": "Residential Society Security",
         "short": "Trained, uniformed guards for co-operative housing societies (CHS), towers, and gated communities with visitor verification and night patrol.",
-        "img": "/assets/images/residential-security-mumbai.webp",
+        "img": "/assets/images/residential-security-mumbai.webp?v=2",
         "alt": "Uniformed Kundal Security guard checking in a visitor on a tablet at a Mumbai residential housing society gate",
     },
     {
@@ -50,7 +50,7 @@ SERVICES_DATA = [
         "cat": "Guarding Services",
         "title": "Corporate & Office Security",
         "short": "Front-desk access control, lobby etiquette, lady security guards, and after-hours protection for offices, IT parks, banks, and malls.",
-        "img": "/assets/images/corporate-office-security.webp",
+        "img": "/assets/images/corporate-office-security.webp?v=2",
         "alt": "Professional female security officer welcoming a corporate visitor at a modern Mumbai office reception",
     },
     {
@@ -58,7 +58,7 @@ SERVICES_DATA = [
         "cat": "Guarding Services",
         "title": "Industrial & Warehouse Security",
         "short": "Loss prevention, loading-bay material checks, truck registers, and perimeter night patrolling for factories, godowns, and logistics hubs.",
-        "img": "/assets/images/industrial-warehouse-security.webp",
+        "img": "/assets/images/industrial-warehouse-security.webp?v=2",
         "alt": "Security supervisor inspecting a logistics warehouse loading bay in Maharashtra at dusk",
     },
     {
@@ -66,7 +66,7 @@ SERVICES_DATA = [
         "cat": "Guarding Services",
         "title": "Construction Site Security",
         "short": "Labour gatekeeping, steel/cement/equipment theft prevention, and round-the-clock site supervision for active building projects.",
-        "img": "/assets/images/construction-site-security.webp",
+        "img": "/assets/images/construction-site-security.webp?v=2",
         "alt": "Security guard in helmet and high-visibility vest managing visitor log at a Mumbai construction gate",
     },
     {
@@ -74,7 +74,7 @@ SERVICES_DATA = [
         "cat": "Guarding Services",
         "title": "Event Security & Crowd Control",
         "short": "Blazer-clad event officers, bouncers, lady guards, and VIP escort teams for exhibitions, weddings, concerts, and corporate conferences.",
-        "img": "/assets/images/event-crowd-security.webp",
+        "img": "/assets/images/event-crowd-security.webp?v=2",
         "alt": "Event security officers in tailored dark blazers managing guest entry at a Mumbai conference hall",
     },
     {
@@ -82,7 +82,7 @@ SERVICES_DATA = [
         "cat": "Surveillance & Tech",
         "title": "AI CCTV & Access Control",
         "short": "HD IP cameras, 24/7 remote monitoring, biometric/RFID attendance, video door systems, boom barriers, and intrusion alarms.",
-        "img": "/assets/images/cctv-control-room.webp",
+        "img": "/assets/images/cctv-control-room.webp?v=2",
         "alt": "Operator monitoring multi-screen CCTV displays inside a modern Mumbai security control room",
     },
     {
@@ -90,7 +90,7 @@ SERVICES_DATA = [
         "cat": "Facility Support",
         "title": "Facility Management & Housekeeping",
         "short": "One-vendor housekeeping, janitorial teams, waste segregation, front-desk concierge, and building maintenance technicians.",
-        "img": "/assets/images/facility-management-mumbai.webp",
+        "img": "/assets/images/facility-management-mumbai.webp?v=2",
         "alt": "Uniformed housekeeping team maintaining a gleaming modern Mumbai commercial lobby",
     },
 ]
@@ -224,7 +224,7 @@ def render_kis_section() -> str:
         </div>
       </div>
       <div class="split__media">
-        <img src="/assets/images/cctv-control-room.webp" alt="24/7 CCTV surveillance control room supporting Kundal Security field guards in Mumbai" width="1280" height="720" loading="lazy">
+        <img src="/assets/images/cctv-control-room.webp?v=2" alt="24/7 CCTV surveillance control room supporting Kundal Security field guards in Mumbai" width="1280" height="720" loading="lazy">
       </div>
     </div>
   </div>
@@ -330,7 +330,7 @@ def build_home() -> tuple[str, str]:
     body = f"""
 <section class="hero">
   <div class="hero__media">
-    <img src="/assets/images/hero-mumbai-security.webp" alt="Senior Kundal Integrated Security officer on duty inside a modern Mumbai corporate tower lobby" width="1600" height="900" fetchpriority="high">
+    <img src="/assets/images/hero-mumbai-security.webp?v=2" alt="Senior Kundal Integrated Security officer on duty inside a modern Mumbai corporate tower lobby" width="1600" height="900" fetchpriority="high">
   </div>
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="container">
@@ -522,7 +522,7 @@ def build_home() -> tuple[str, str]:
             },
             faq_schema(faqs),
         ],
-        preload_image="/assets/images/hero-mumbai-security.webp",
+        preload_image="/assets/images/hero-mumbai-security.webp?v=2",
     )
     return "index.html", html_out
 
@@ -730,7 +730,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="Residential Security Guards for Housing Societies in Mumbai | Kundal Security",
             description="Trained, verified residential security guards for CHS housing societies, apartments, and gated communities in Mumbai. Night patrol, visitor logs & lady guards available.",
             lead="Keep your Co-Operative Housing Society (CHS), residential tower, or gated community calm and protected 24/7 with polite, alert, and background-verified guards.",
-            img="/assets/images/residential-security-mumbai.webp",
+            img="/assets/images/residential-security-mumbai.webp?v=2",
             img_alt="Security guard verifying a visitor with a digital tablet at a Mumbai housing society gate",
             intro_heading="Reliable Day & Night Protection Built for Housing Societies",
             intro_paragraphs=[
@@ -762,7 +762,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="Corporate Office Security Guard Services in Mumbai & Maharashtra | Kundal Security",
             description="Professional uniformed corporate security guards, reception access control, lady guards & night watch for Mumbai offices, IT parks, banks, and malls.",
             lead="Protect employees, assets, and visitor impressions with well-groomed corporate guards fluent in reception protocols, access badges, and modern surveillance systems.",
-            img="/assets/images/corporate-office-security.webp",
+            img="/assets/images/corporate-office-security.webp?v=2",
             img_alt="Uniformed female security officer greeting a visitor at a Mumbai corporate reception",
             intro_heading="Security That Reflects Your Corporate Standards",
             intro_paragraphs=[
@@ -793,7 +793,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="Industrial & Warehouse Security Guards in Mumbai, Bhiwandi & Pune | Kundal Security",
             description="24/7 industrial security guards for factories, godowns, logistics hubs & MIDC plants across Mumbai, Bhiwandi, Taloja, Thane, and Pune. Loss prevention & material checks.",
             lead="Strict gate control, truck/challan verification, anti-pilferage checks, and perimeter night patrols built for factories, godowns, and high-value logistics yards.",
-            img="/assets/images/industrial-warehouse-security.webp",
+            img="/assets/images/industrial-warehouse-security.webp?v=2",
             img_alt="Security supervisor inspecting a logistics warehouse loading bay in Maharashtra",
             intro_heading="Tight Control Over Gates, Freight & Perimeter Assets",
             intro_paragraphs=[
@@ -825,7 +825,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="Construction Site Security Guards in Mumbai & MMR | Kundal Security",
             description="Prevent theft of steel, cement, copper cables & machinery with 24/7 construction site security guards across Mumbai, Thane, and Vasai-Virar.",
             lead="Protect building materials, heavy equipment, and worker entry points from day one of excavation through final society handover.",
-            img="/assets/images/construction-site-security.webp",
+            img="/assets/images/construction-site-security.webp?v=2",
             img_alt="Construction site security guard with helmet and vest checking visitor entries in Mumbai",
             intro_heading="Stop Material Pilferage & Unauthorized Site Access",
             intro_paragraphs=[
@@ -854,7 +854,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="Event Security & Bouncer Services in Mumbai | Kundal Security",
             description="Hire blazer-clad event security officers, bouncers, lady guards & crowd controllers for corporate conferences, exhibitions, weddings & concerts in Mumbai.",
             lead="Keep corporate summits, exhibitions, film shoots, weddings, and public gatherings smooth, safe, and welcoming with disciplined event personnel.",
-            img="/assets/images/event-crowd-security.webp",
+            img="/assets/images/event-crowd-security.webp?v=2",
             img_alt="Blazer-clad Indian event security officers managing guest entry at a Mumbai conference",
             intro_heading="Discreet, Well-Groomed Control for Every Gathering",
             intro_paragraphs=[
@@ -884,7 +884,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="CCTV Installation, AI Monitoring & Access Control in Mumbai | Kundal Security",
             description="HD/IP CCTV installation, 24/7 remote monitoring, biometric & RFID access control, boom barriers, and intruder alarms for Mumbai societies & offices.",
             lead="Combine sharp on-ground guards with smart electronic security — HD IP cameras, remote control-room monitoring, biometric attendance, and automated boom barriers.",
-            img="/assets/images/cctv-control-room.webp",
+            img="/assets/images/cctv-control-room.webp?v=2",
             img_alt="Modern 24/7 CCTV surveillance control room with multi-screen displays in Mumbai",
             intro_heading="Smarter Visibility With Fewer Blind Spots",
             intro_paragraphs=[
@@ -913,7 +913,7 @@ def build_all_service_pages() -> list[tuple[str, str]]:
             title="Facility Management & Housekeeping Services in Mumbai | Kundal Security",
             description="Professional housekeeping, janitorial teams, waste management, front-desk concierge, and building maintenance staff in Mumbai, Thane & Virar under one vendor.",
             lead="Keep housing societies, commercial lobbies, and offices clean, hygienic, and smoothly maintained with trained housekeeping and technical support teams alongside security.",
-            img="/assets/images/facility-management-mumbai.webp",
+            img="/assets/images/facility-management-mumbai.webp?v=2",
             img_alt="Uniformed housekeeping staff cleaning marble lobby floors in a Mumbai commercial building",
             intro_heading="One Accountable Partner for Security & Upkeep",
             intro_paragraphs=[
@@ -1216,7 +1216,7 @@ def build_about() -> tuple[str, str]:
         <p class="page-hero__lead">Incorporated in May 2018 (CIN {esc(SITE['cin'])}), Kundal Integrated Security Pvt. Ltd. delivers verified guarding, electronic surveillance, and facility management across Mumbai and Maharashtra.</p>
       </div>
       <div class="page-hero__media">
-        <img src="/assets/images/hero-mumbai-security.webp" alt="Kundal Integrated Security senior officer at a Mumbai corporate entrance" width="1200" height="675">
+        <img src="/assets/images/hero-mumbai-security.webp?v=2" alt="Kundal Integrated Security senior officer at a Mumbai corporate entrance" width="1200" height="675">
       </div>
     </div>
   </div>
@@ -1308,7 +1308,7 @@ def build_blog_hub() -> tuple[str, str]:
     <div class="grid-2">
       <article class="service-card">
         <a class="service-card__media" href="/blog/security-guard-cost-mumbai/">
-          <img src="/assets/images/residential-security-mumbai.webp" alt="Housing society guard check-in gate representing Mumbai security cost guide" width="600" height="450">
+          <img src="/assets/images/residential-security-mumbai.webp?v=2" alt="Housing society guard check-in gate representing Mumbai security cost guide" width="600" height="450">
         </a>
         <div class="service-card__body">
           <div class="service-card__cat">Pricing Guide · 2026–2027</div>
@@ -1320,7 +1320,7 @@ def build_blog_hub() -> tuple[str, str]:
 
       <article class="service-card">
         <a class="service-card__media" href="/blog/how-to-choose-psara-security-agency-mumbai/">
-          <img src="/assets/images/corporate-office-security.webp" alt="Professional corporate security officer representing PSARA compliance verification checklist" width="600" height="450">
+          <img src="/assets/images/corporate-office-security.webp?v=2" alt="Professional corporate security officer representing PSARA compliance verification checklist" width="600" height="450">
         </a>
         <div class="service-card__body">
           <div class="service-card__cat">Compliance Checklist</div>

@@ -27,7 +27,7 @@ SITE = {
     "google_reviews": "13",
     "today": "2026-12-21",
     "starting_rate": "₹16,500",
-    "og_image": "https://kundalsecurity.com/assets/images/og-kundal-security.jpg",
+    "og_image": "https://kundalsecurity.com/assets/images/og-kundal-security.jpg?v=2",
 }
 
 CHECK_SVG = (
