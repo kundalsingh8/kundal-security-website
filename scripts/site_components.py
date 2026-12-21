@@ -55,7 +55,7 @@ def local_business_schema() -> dict:
         "name": SITE["legal_name"],
         "alternateName": SITE["brand_short"],
         "url": SITE["domain"] + "/",
-        "logo": f"{SITE['domain']}/assets/images/kundal-logo.png",
+        "logo": f"{SITE['domain']}/assets/images/kundal-logo.png?v=3",
         "image": SITE["og_image"],
         "telephone": SITE["phone_sales_href"],
         "email": SITE["email_sales"],
@@ -229,7 +229,7 @@ def render_header(active: str = "") -> str:
 <header class="site-header">
   <div class="container header__inner">
     <a class="brand" href="/" aria-label="Kundal Integrated Security Home">
-      <img class="brand__logo" src="/assets/images/kundal-logo.webp" alt="Kundal Integrated Security logo" width="44" height="44">
+      <img class="brand__logo" src="/assets/images/kundal-logo.webp?v=3" alt="Kundal Integrated Security logo" width="44" height="44">
       <span class="brand__text">
         <span class="brand__name">Kundal Security</span>
         <span class="brand__sub">Integrated Pvt. Ltd.</span>
@@ -310,7 +310,7 @@ def render_footer() -> str:
     <div class="footer-grid">
       <div>
         <div class="brand" style="margin-bottom:1rem;">
-          <img class="brand__logo" src="/assets/images/kundal-logo.webp" alt="Kundal Integrated Security logo" width="42" height="42">
+          <img class="brand__logo" src="/assets/images/kundal-logo.webp?v=3" alt="Kundal Integrated Security logo" width="42" height="42">
           <span class="brand__text">
             <span class="brand__name" style="color:#fff;">Kundal Security</span>
             <span class="brand__sub" style="color:#a9b6c9;">Integrated Security Pvt. Ltd.</span>
@@ -420,9 +420,9 @@ def render_page(
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0F1B2D">
   <link rel="canonical" href="{esc(canonical)}">
-  <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="icon" href="/assets/images/favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=3">
   <meta property="og:locale" content="en_IN">
   <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:site_name" content="{esc(SITE['legal_name'])}">
@@ -438,7 +438,7 @@ def render_page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   {preload_tag}
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
   {schema_tags}
 </head>
 <body>
