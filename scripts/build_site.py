@@ -1144,7 +1144,7 @@ def build_all_location_pages() -> list[tuple[str, str]]:
             description="Hire verified security guards, CCTV monitoring & housekeeping staff in Virar West/East, Vasai & Nalasopara. Local branch in Rustomjee Global City, Virar West.",
             lead="Dedicated branch presence in Virar West serving large townships, housing societies, schools, hospitals, and Vasai industrial estates with reliable local manpower.",
             about_paragraphs=[
-                "With our registered branch office at Vama Paradise, Rustomjee Global City, Virar West, Kundal Integrated Security Pvt. Ltd. understands the scale and shift needs of Vasai-Virar residential complexes as well as Vasai East manufacturing galas and godowns.",
+                "With our registered branch office at Vama Paradise, Global City, Rustomjee Global City, Virar West, Vasai-Virar, Kundal Integrated Security Pvt. Ltd. understands the scale and shift needs of Vasai-Virar residential complexes as well as Vasai East manufacturing galas and godowns.",
                 "Clients benefit from locally vetted guards who live nearby (lower attrition and punctual shift changeovers), backed by our centralized 24/7 operations line and KIS digital attendance platform.",
             ],
             areas=["Virar West", "Rustomjee Global City", "Virar East", "Bolinj & Agashi", "Arnala", "Nalasopara West & East", "Vasai West", "Vasai East Industrial Belt", "Naigaon", "Palghar", "Boisar"],
@@ -1791,7 +1791,7 @@ def build_contact() -> tuple[str, str]:
           <span class="eyebrow">Virar Branch Office</span>
           <h3>Rustomjee Global City, Virar West</h3>
           <p style="margin-top:0.5rem;font-size:0.94rem;">{esc(SITE['branch_address'])}</p>
-          <a class="text-link" href="https://maps.google.com/?q=Vama+Paradise+Rustomjee+Global+City+Virar+West+401303" target="_blank" rel="noopener noreferrer">Open in Google Maps {ARROW_SVG}</a>
+          <a class="text-link" href="https://maps.google.com/?q=Vama+Paradise+Global+City+Rustomjee+Global+City+Virar+West+Vasai-Virar+Maharashtra+401303" target="_blank" rel="noopener noreferrer">Open in Google Maps {ARROW_SVG}</a>
         </div>
       </div>
     </div>

@@ -22,7 +22,7 @@ SITE = {
     "email_sales": "contact@kundalsecurity.com",
     "email_hr": "hr@kundalsecurity.com",
     "hq_address": "R-73, 1st Floor, RNA Arcade, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053",
-    "branch_address": "B1/1401, Bldg No. 3, Sector-7, Vama Paradise, Rustomjee Global City, Virar West, Maharashtra 401303",
+    "branch_address": "Vama Paradise, Global City, Rustomjee Global City, Virar West, Vasai-Virar, Maharashtra 401303",
     "google_rating": "4.9",
     "google_reviews": "13",
     "today": "2026-12-21",
