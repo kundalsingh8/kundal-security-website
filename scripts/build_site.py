@@ -1976,9 +1976,15 @@ def build_all() -> None:
                 ],
             },
             {
-                "source": "/assets/(.*)",
+                "source": "/assets/images/(.*)",
                 "headers": [
                     {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"},
+                ],
+            },
+            {
+                "source": "/assets/(css|js)/(.*)",
+                "headers": [
+                    {"key": "Cache-Control", "value": "public, max-age=3600, must-revalidate"},
                 ],
             },
         ],

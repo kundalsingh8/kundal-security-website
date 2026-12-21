@@ -1,0 +1,5 @@
+scripts/
+README.md
+_redirects
+.gitignore
+__pycache__/
