@@ -1641,7 +1641,7 @@ def build_job_detail(j: dict) -> tuple[str, str]:
             "@type": "Organization",
             "name": SITE["legal_name"],
             "sameAs": SITE["domain"] + "/",
-            "logo": SITE["domain"] + "/assets/images/favicon.svg",
+            "logo": SITE["domain"] + "/assets/images/kundal-logo.png",
         },
         "jobLocation": {
             "@type": "Place",
