@@ -307,7 +307,7 @@ def build_home() -> tuple[str, str]:
         ),
         (
             "Is Kundal Integrated Security Pvt. Ltd. PSARA-licensed and verified?",
-            "Yes. Kundal Integrated Security Pvt. Ltd. (formerly Kundal Safety & Home Management Pvt. Ltd., incorporated May 2018, CIN U74999MH2018PTC309528) holds Maharashtra PSARA Licence No. PSA/L/97/MH/2026/FEB/3/5958, valid from 16/02/2026 to 15/02/2031 for the entire State of Maharashtra, and maintains Aadhaar, PAN, and police verification records for deployed staff.",
+            "Yes. Kundal Integrated Security Pvt. Ltd. (formerly Kundal Safety & Home Management Pvt. Ltd., incorporated May 2018, CIN U74999MH2018PTC309528) holds an active Maharashtra PSARA Licence (Ref: PSA/L/97/MH/2026/FEB/3/••••, last 4 digits masked online to prevent misuse), valid from 16/02/2026 to 15/02/2031 for the entire State of Maharashtra. The full licence number and watermarked copy are shared during site surveys or tender due diligence, and the original licence is displayed at our Andheri West office.",
         ),
         (
             "Which areas in Mumbai and Maharashtra do you serve?",
@@ -362,7 +362,7 @@ def build_home() -> tuple[str, str]:
       </div>
       <div class="metric">
         <div class="metric__value">PSARA Licensed</div>
-        <div class="metric__label tabular" style="font-size:0.78rem;">{esc(SITE['psara_number'])} · Valid till 2031</div>
+        <div class="metric__label">Entire Maharashtra · Valid till Feb 2031</div>
       </div>
       <div class="metric">
         <div class="metric__value tabular">From {esc(SITE['starting_rate'])}</div>
@@ -1247,7 +1247,7 @@ def build_about() -> tuple[str, str]:
           <li>{CHECK_SVG}<span><strong>CIN:</strong> <span class="tabular">{esc(SITE['cin'])}</span></span></li>
           <li>{CHECK_SVG}<span><strong>PSARA Licence No.:</strong> <span class="tabular">{esc(SITE['psara_number'])}</span> (Controlling Authority, Maharashtra)</span></li>
           <li>{CHECK_SVG}<span><strong>Licence Validity:</strong> <span class="tabular">{esc(SITE['psara_valid'])}</span> · {esc(SITE['psara_scope'])}</span></li>
-          <li>{CHECK_SVG}<span><strong>Due Diligence:</strong> Signed licence copy shared on request during site survey or tender evaluation.</span></li>
+          <li>{CHECK_SVG}<span><strong>Anti-Fraud &amp; Verification:</strong> Final digits are masked online to prevent misuse. Full licence number and watermarked copy are shared only via <a href="mailto:contact@kundalsecurity.com" style="text-decoration:underline;">contact@kundalsecurity.com</a> or <a class="tabular" href="tel:+919892077653" style="text-decoration:underline;">+91 98920 77653</a> (original displayed at our Andheri West office).</span></li>
           <li>{CHECK_SVG}<span><strong>Google Rating:</strong> {esc(SITE['google_rating'])} / 5 ({esc(SITE['google_reviews'])} reviews — Andheri West Office)</span></li>
           <li>{CHECK_SVG}<span><strong>Head Office:</strong> {esc(SITE['hq_address'])}</span></li>
           <li>{CHECK_SVG}<span><strong>Branch Office:</strong> {esc(SITE['branch_address'])}</span></li>
@@ -1459,7 +1459,7 @@ def build_article_psara() -> tuple[str, str]:
         <h2>The 9-Point Pre-Contract Checklist</h2>
         <ol>
           <li><strong>Verify Legal Entity &amp; CIN:</strong> Check the agency's Private Limited / LLP registration on the Ministry of Corporate Affairs portal and verify how many years it has been active. (For example, {esc(SITE['legal_name'])} was incorporated on 17 May 2018 under CIN {esc(SITE['cin'])}.)</li>
-          <li><strong>Request the Maharashtra PSARA License Copy:</strong> Confirm the license is issued for Maharashtra and covers the district/zone where your premises sit, and check validity dates. (For example, {esc(SITE['legal_name'])} holds Licence No. <span class="tabular">{esc(SITE['psara_number'])}</span>, valid <span class="tabular">{esc(SITE['psara_valid'])}</span> for the {esc(SITE['psara_scope'])}.)</li>
+          <li><strong>Request the Maharashtra PSARA License Copy:</strong> Confirm the license is issued for Maharashtra and covers the district/zone where your premises sit, and check validity dates. (For example, {esc(SITE['legal_name'])} holds an active licence ref. <span class="tabular">{esc(SITE['psara_number'])}</span>, masked online to prevent misuse, valid <span class="tabular">{esc(SITE['psara_valid'])}</span> for the {esc(SITE['psara_scope'])}; full copy available on verification and displayed at our Andheri West office.)</li>
           <li><strong>Inspect Physical Office Address:</strong> A genuine local office in Mumbai/MMR signals accountability when issues escalate at night.</li>
           <li><strong>Guard Background &amp; Police Verification:</strong> Ask for sample masked verification folders containing Aadhaar, PAN, local address, and police verification applications/clearances.</li>
           <li><strong>Training &amp; Fire-Safety Orientation:</strong> Confirm guards know basic visitor-register discipline, fire extinguisher classes, emergency numbers, and lift/evacuation SOPs.</li>
@@ -1780,6 +1780,7 @@ def build_contact() -> tuple[str, str]:
             <li>{CHECK_SVG}<span><strong>Client Email:</strong> <a href="mailto:{esc(SITE['email_sales'])}" style="text-decoration:underline;">{esc(SITE['email_sales'])}</a></span></li>
             <li>{CHECK_SVG}<span><strong>HR / Jobs Email:</strong> <a href="mailto:{esc(SITE['email_hr'])}" style="text-decoration:underline;">{esc(SITE['email_hr'])}</a></span></li>
           </ul>
+          <p style="font-size:0.84rem;color:var(--ink-500);margin:1rem 0 0;padding-top:0.85rem;border-top:1px solid var(--border);"><strong>PSARA Verification:</strong> To prevent misuse or impersonation, our full licence number and watermarked copy are provided only through <strong>kundalsecurity.com</strong>, <a href="mailto:contact@kundalsecurity.com" style="text-decoration:underline;">contact@kundalsecurity.com</a>, or <a class="tabular" href="tel:+919892077653" style="text-decoration:underline;">+91 98920 77653</a>.</p>
         </div>
 
         <div class="clean-panel">

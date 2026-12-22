@@ -11,12 +11,12 @@ SITE = {
     "cin": "U74999MH2018PTC309528",
     "founded": "2018",
     "experience_years": "8+ Years",
-    "psara_number": "PSA/L/97/MH/2026/FEB/3/5958",
+    "psara_number": "PSA/L/97/MH/2026/FEB/3/••••",
     "psara_issue_date": "16/02/2026",
     "psara_valid_until": "15/02/2031",
     "psara_valid": "16/02/2026 – 15/02/2031",
     "psara_scope": "Entire State of Maharashtra",
-    "psara_label": "PSARA Lic: PSA/L/97/MH/2026/FEB/3/5958",
+    "psara_label": "PSARA Licensed — Maharashtra (Valid till Feb 2031)",
     "today": "2026-12-22",
     "phone_sales": "+91 98920 77653",
     "phone_sales_href": "+919892077653",
@@ -65,15 +65,10 @@ def local_business_schema() -> dict:
         "foundingDate": "2018-05-17",
         "identifier": [
             {"@type": "PropertyValue", "name": "CIN", "value": SITE["cin"]},
-            {
-                "@type": "PropertyValue",
-                "name": "Maharashtra PSARA Licence No.",
-                "value": SITE["psara_number"],
-            },
         ],
         "priceRange": "₹₹",
         "description": (
-            "PSARA-compliant private security guard services, residential society security, "
+            "Active Maharashtra PSARA-licensed private security guard services (valid 16/02/2026 to 15/02/2031, Entire State of Maharashtra), residential society security, "
             "corporate office guarding, industrial security, AI-enabled CCTV monitoring, "
             "and facility management across Mumbai and Maharashtra."
         ),
@@ -379,7 +374,7 @@ def render_footer() -> str:
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 {esc(SITE['legal_name'])} · CIN <span class="tabular">{esc(SITE['cin'])}</span> · PSARA <span class="tabular">{esc(SITE['psara_number'])}</span> (Valid till Feb 2031).</span>
+      <span>© 2026 {esc(SITE['legal_name'])} · CIN <span class="tabular">{esc(SITE['cin'])}</span> · PSARA Licensed (Maharashtra, Valid till Feb 2031).</span>
       <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms-of-use/">Terms of Use</a>
