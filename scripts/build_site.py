@@ -307,7 +307,7 @@ def build_home() -> tuple[str, str]:
         ),
         (
             "Is Kundal Integrated Security Pvt. Ltd. PSARA-licensed and verified?",
-            "Yes. Kundal Integrated Security Pvt. Ltd. (incorporated May 2018, CIN U74999MH2018PTC309528) operates under Maharashtra's Private Security Agencies Regulation Act (PSARA) compliance framework with Aadhaar/PAN checks, background verification, and police verification documentation.",
+            "Yes. Kundal Integrated Security Pvt. Ltd. (formerly Kundal Safety & Home Management Pvt. Ltd., incorporated May 2018, CIN U74999MH2018PTC309528) holds Maharashtra PSARA Licence No. PSA/L/97/MH/2026/FEB/3/5958, valid from 16/02/2026 to 15/02/2031 for the entire State of Maharashtra, and maintains Aadhaar, PAN, and police verification records for deployed staff.",
         ),
         (
             "Which areas in Mumbai and Maharashtra do you serve?",
@@ -361,8 +361,8 @@ def build_home() -> tuple[str, str]:
         <div class="metric__label">Active Private Limited Company ({esc(SITE['experience_years'])})</div>
       </div>
       <div class="metric">
-        <div class="metric__value">PSARA Ready</div>
-        <div class="metric__label">Verified Guards &amp; Statutory Compliance</div>
+        <div class="metric__value">PSARA Licensed</div>
+        <div class="metric__label tabular" style="font-size:0.78rem;">{esc(SITE['psara_number'])} · Valid till 2031</div>
       </div>
       <div class="metric">
         <div class="metric__value tabular">From {esc(SITE['starting_rate'])}</div>
@@ -1213,7 +1213,7 @@ def build_about() -> tuple[str, str]:
       <div>
         <span class="eyebrow" style="color:var(--brass-500);">About Kundal Integrated Security</span>
         <h1>Built on Discipline, Compliance &amp; Local Accountability</h1>
-        <p class="page-hero__lead">Incorporated in May 2018 (CIN {esc(SITE['cin'])}), Kundal Integrated Security Pvt. Ltd. delivers verified guarding, electronic surveillance, and facility management across Mumbai and Maharashtra.</p>
+        <p class="page-hero__lead">Incorporated in May 2018 (formerly Kundal Safety &amp; Home Management Pvt. Ltd., CIN {esc(SITE['cin'])}), Kundal Integrated Security Pvt. Ltd. delivers verified guarding, electronic surveillance, and facility management across Mumbai and Maharashtra.</p>
       </div>
       <div class="page-hero__media">
         <img src="/assets/images/hero-mumbai-security.webp?v=2" alt="Kundal Integrated Security senior officer at a Mumbai corporate entrance" width="1200" height="675">
@@ -1242,9 +1242,12 @@ def build_about() -> tuple[str, str]:
         <h3 style="margin-bottom:1rem;">Verified Company Details</h3>
         <ul class="feature-list">
           <li>{CHECK_SVG}<span><strong>Legal Entity:</strong> {esc(SITE['legal_name'])}</span></li>
+          <li>{CHECK_SVG}<span><strong>Former Name:</strong> Kundal Safety &amp; Home Management Pvt. Ltd. (same CIN)</span></li>
           <li>{CHECK_SVG}<span><strong>Incorporated:</strong> 17 May 2018 (ROC Mumbai)</span></li>
           <li>{CHECK_SVG}<span><strong>CIN:</strong> <span class="tabular">{esc(SITE['cin'])}</span></span></li>
-          <li>{CHECK_SVG}<span><strong>Compliance:</strong> {esc(SITE['psara_label'])}</span></li>
+          <li>{CHECK_SVG}<span><strong>PSARA Licence No.:</strong> <span class="tabular">{esc(SITE['psara_number'])}</span> (Controlling Authority, Maharashtra)</span></li>
+          <li>{CHECK_SVG}<span><strong>Licence Validity:</strong> <span class="tabular">{esc(SITE['psara_valid'])}</span> · {esc(SITE['psara_scope'])}</span></li>
+          <li>{CHECK_SVG}<span><strong>Due Diligence:</strong> Signed licence copy shared on request during site survey or tender evaluation.</span></li>
           <li>{CHECK_SVG}<span><strong>Google Rating:</strong> {esc(SITE['google_rating'])} / 5 ({esc(SITE['google_reviews'])} reviews — Andheri West Office)</span></li>
           <li>{CHECK_SVG}<span><strong>Head Office:</strong> {esc(SITE['hq_address'])}</span></li>
           <li>{CHECK_SVG}<span><strong>Branch Office:</strong> {esc(SITE['branch_address'])}</span></li>
@@ -1279,7 +1282,7 @@ def build_about() -> tuple[str, str]:
         render_page(
             path="/about/",
             title="About Kundal Integrated Security Pvt. Ltd. | Mumbai Security Agency Since 2018",
-            description="Learn about Kundal Integrated Security Pvt. Ltd. (CIN U74999MH2018PTC309528), our Andheri West HQ, Virar branch, PSARA compliance, guard verification & digital security platform.",
+            description="Learn about Kundal Integrated Security Pvt. Ltd. (formerly Kundal Safety & Home Management Pvt. Ltd., CIN U74999MH2018PTC309528), our Andheri West HQ, Virar branch & PSARA compliance.",
             body_html=body,
             active_nav="about",
             schemas=[breadcrumb_schema(crumbs)],
@@ -1456,7 +1459,7 @@ def build_article_psara() -> tuple[str, str]:
         <h2>The 9-Point Pre-Contract Checklist</h2>
         <ol>
           <li><strong>Verify Legal Entity &amp; CIN:</strong> Check the agency's Private Limited / LLP registration on the Ministry of Corporate Affairs portal and verify how many years it has been active. (For example, {esc(SITE['legal_name'])} was incorporated on 17 May 2018 under CIN {esc(SITE['cin'])}.)</li>
-          <li><strong>Request the Maharashtra PSARA License Copy:</strong> Confirm the license is issued for Maharashtra and covers the district/zone where your premises sit, and check validity dates.</li>
+          <li><strong>Request the Maharashtra PSARA License Copy:</strong> Confirm the license is issued for Maharashtra and covers the district/zone where your premises sit, and check validity dates. (For example, {esc(SITE['legal_name'])} holds Licence No. <span class="tabular">{esc(SITE['psara_number'])}</span>, valid <span class="tabular">{esc(SITE['psara_valid'])}</span> for the {esc(SITE['psara_scope'])}.)</li>
           <li><strong>Inspect Physical Office Address:</strong> A genuine local office in Mumbai/MMR signals accountability when issues escalate at night.</li>
           <li><strong>Guard Background &amp; Police Verification:</strong> Ask for sample masked verification folders containing Aadhaar, PAN, local address, and police verification applications/clearances.</li>
           <li><strong>Training &amp; Fire-Safety Orientation:</strong> Confirm guards know basic visitor-register discipline, fire extinguisher classes, emergency numbers, and lift/evacuation SOPs.</li>

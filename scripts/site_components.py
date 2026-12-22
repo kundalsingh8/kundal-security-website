@@ -11,9 +11,13 @@ SITE = {
     "cin": "U74999MH2018PTC309528",
     "founded": "2018",
     "experience_years": "8+ Years",
-    # TODO: Replace with Kundal Integrated Security Pvt. Ltd.'s verified Maharashtra PSARA License No.
-    # (Do not reuse another entity's license number.)
-    "psara_label": "PSARA Licensed — Maharashtra",
+    "psara_number": "PSA/L/97/MH/2026/FEB/3/5958",
+    "psara_issue_date": "16/02/2026",
+    "psara_valid_until": "15/02/2031",
+    "psara_valid": "16/02/2026 – 15/02/2031",
+    "psara_scope": "Entire State of Maharashtra",
+    "psara_label": "PSARA Lic: PSA/L/97/MH/2026/FEB/3/5958",
+    "today": "2026-12-22",
     "phone_sales": "+91 98920 77653",
     "phone_sales_href": "+919892077653",
     "phone_sales_wa": "919892077653",
@@ -25,7 +29,6 @@ SITE = {
     "branch_address": "Vama Paradise, Global City, Rustomjee Global City, Virar West, Vasai-Virar, Maharashtra 401303",
     "google_rating": "4.9",
     "google_reviews": "13",
-    "today": "2026-12-21",
     "starting_rate": "₹16,500",
     "og_image": "https://kundalsecurity.com/assets/images/og-kundal-security.jpg?v=2",
 }
@@ -53,13 +56,21 @@ def local_business_schema() -> dict:
         "@type": "SecurityService",
         "@id": f"{SITE['domain']}/#organization",
         "name": SITE["legal_name"],
-        "alternateName": SITE["brand_short"],
+        "alternateName": [SITE["brand_short"], "Kundal Safety and Home Management Pvt. Ltd."],
         "url": SITE["domain"] + "/",
         "logo": f"{SITE['domain']}/assets/images/kundal-logo.png?v=3",
         "image": SITE["og_image"],
         "telephone": SITE["phone_sales_href"],
         "email": SITE["email_sales"],
         "foundingDate": "2018-05-17",
+        "identifier": [
+            {"@type": "PropertyValue", "name": "CIN", "value": SITE["cin"]},
+            {
+                "@type": "PropertyValue",
+                "name": "Maharashtra PSARA Licence No.",
+                "value": SITE["psara_number"],
+            },
+        ],
         "priceRange": "₹₹",
         "description": (
             "PSARA-compliant private security guard services, residential society security, "
@@ -368,7 +379,7 @@ def render_footer() -> str:
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 {esc(SITE['legal_name'])} · CIN {esc(SITE['cin'])}. All rights reserved.</span>
+      <span>© 2026 {esc(SITE['legal_name'])} · CIN <span class="tabular">{esc(SITE['cin'])}</span> · PSARA <span class="tabular">{esc(SITE['psara_number'])}</span> (Valid till Feb 2031).</span>
       <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms-of-use/">Terms of Use</a>

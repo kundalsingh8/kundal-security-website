@@ -33,8 +33,7 @@ To update shared company details (phone numbers, PSARA license number, addresses
    ```
 
 ## Launch & SEO Checklist (Before Going Live on `kundalsecurity.com`)
-1. **Add verified PSARA license number**: Update `psara_label` in `scripts/site_components.py` with Kundal Integrated Security Pvt. Ltd.'s exact Maharashtra PSARA license number, then re-run `python3 scripts/build_site.py`.
-   *(Note: Confirm whether `MUMBAI/1155/2020` listed on `kshmsecurity.com` belongs to the same legal entity before using it.)*
+1. ~~**Add verified PSARA license number**~~ ✅ Added `PSA/L/97/MH/2026/FEB/3/5958` (valid `16/02/2026 – 15/02/2031`, Entire State of Maharashtra) and former name *Kundal Safety & Home Management Pvt. Ltd.* (same CIN `U74999MH2018PTC309528`). *(Keep the scanned PDF private — share directly during due diligence so directors' personal residential details aren't exposed publicly.)*
 2. **Add real client testimonials & logos** (once approved by clients) on `/` and `/about/`.
 3. **Deploy to Vercel, Netlify, or Cloudflare Pages** (zero build command, output directory `.`). All 301 redirects from duplicate WordPress URLs are pre-configured in `vercel.json` and `_redirects`.
 4. **Consolidate sister domains**:
