@@ -352,7 +352,7 @@ ul, ol {
 .topbar {
   background: var(--navy-950);
   color: var(--ink-on-dark-muted);
-  font-size: 0.81rem;
+  font-size: 0.79rem;
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -360,18 +360,21 @@ ul, ol {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  min-height: 38px;
-  padding-block: 0.4rem;
-  flex-wrap: wrap;
+  gap: 0.9rem;
+  min-height: 36px;
+  padding-block: 0.35rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .topbar__left,
 .topbar__right {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  flex-wrap: wrap;
+  gap: 0.85rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .topbar a:hover {
@@ -380,6 +383,12 @@ ul, ol {
 
 .topbar__sep {
   opacity: 0.35;
+}
+
+@media (max-width: 1120px) {
+  .topbar__email {
+    display: none;
+  }
 }
 
 /* ---------- Primary Header ---------- */
@@ -588,7 +597,7 @@ ul, ol {
   background: var(--navy-900);
   color: #ffffff;
   overflow: hidden;
-  min-height: 500px;
+  min-height: 460px;
   display: flex;
   align-items: center;
 }
@@ -622,7 +631,7 @@ ul, ol {
 .hero__inner {
   position: relative;
   z-index: 2;
-  padding-block: clamp(2.5rem, 4.4vw, 3.6rem);
+  padding-block: clamp(2.1rem, 3.6vw, 3.1rem);
   max-width: 635px;
 }
 

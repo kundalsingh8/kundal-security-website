@@ -16,7 +16,7 @@ SITE = {
     "psara_valid_until": "15/02/2031",
     "psara_valid": "16/02/2026 – 15/02/2031",
     "psara_scope": "Entire State of Maharashtra",
-    "psara_label": "PSARA Licensed — Maharashtra (Valid till Feb 2031)",
+    "psara_label": "PSARA Licensed — Maharashtra",
     "today": "2026-12-22",
     "phone_sales": "+91 98920 77653",
     "phone_sales_href": "+919892077653",
@@ -263,8 +263,8 @@ def render_header(active: str = "") -> str:
       <span>CIN: <span class="tabular">{esc(SITE['cin'])}</span></span>
     </div>
     <div class="topbar__right">
-      <a href="mailto:{esc(SITE['email_sales'])}">{esc(SITE['email_sales'])}</a>
-      <span class="topbar__sep" aria-hidden="true">|</span>
+      <a class="topbar__email" href="mailto:{esc(SITE['email_sales'])}">{esc(SITE['email_sales'])}</a>
+      <span class="topbar__sep topbar__email" aria-hidden="true">|</span>
       <a class="tabular" href="tel:{SITE['phone_ops_href']}">Ops: {esc(SITE['phone_ops'])}</a>
       <span class="topbar__sep" aria-hidden="true">|</span>
       <a class="tabular" href="tel:{SITE['phone_sales_href']}">Sales: {esc(SITE['phone_sales'])}</a>
@@ -485,7 +485,7 @@ def render_page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   {preload_tag}
-  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
   {schema_tags}
 </head>
 <body>
