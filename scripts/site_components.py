@@ -46,6 +46,45 @@ ARROW_SVG = (
 )
 
 
+
+SOCIALS = [
+    (
+        "Facebook",
+        "https://www.facebook.com/kundalSecurity",
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.6V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10H7.5v3h2.7v8h3.3z"/></svg>',
+    ),
+    (
+        "Instagram",
+        "https://www.instagram.com/kundal_security_services/",
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    ),
+    (
+        "LinkedIn",
+        "https://www.linkedin.com/company/kundalsecurity/",
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 3.5C4.1 3.5 3.3 4.3 3.3 5.3s.8 1.8 1.9 1.8 1.9-.8 1.9-1.8-.8-1.8-1.9-1.8zM20.4 13c0-3.1-1.7-4.6-3.9-4.6-1.8 0-2.6 1-3 1.7V8.5h-3.3V19h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V19h3.3v-6h-.3z"/></svg>',
+    ),
+    (
+        "X",
+        "https://x.com/KundalSecurity",
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 3H21l-6.1 7 7.2 11h-5.6l-4.4-6.3L6.6 21H3.8l6.6-7.5L3.5 3h5.7l4 5.7L18.2 3zm-1 16.3h1.5L8.4 4.6H6.8l10.4 14.7z"/></svg>',
+    ),
+    (
+        "YouTube",
+        "https://www.youtube.com/@KUNDALSECURITY",
+        '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+    ),
+]
+
+
+def render_social_links(variant: str = "dark") -> str:
+    cls = "social-links social-links--light" if variant == "light" else "social-links"
+    items = "".join(
+        f'<a class="social-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Kundal Security on {esc(name)}" title="{esc(name)}">{svg}</a>'
+        for name, url, svg in SOCIALS
+    )
+    return f'<div class="{cls}" aria-label="Social media profiles">{items}</div>'
+
+
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
@@ -59,6 +98,7 @@ def local_business_schema() -> dict:
         "alternateName": [SITE["brand_short"], "Kundal Safety and Home Management Pvt. Ltd."],
         "url": SITE["domain"] + "/",
         "logo": f"{SITE['domain']}/assets/images/kundal-logo.png?v=3",
+        "sameAs": [url for _, url, _ in SOCIALS],
         "image": SITE["og_image"],
         "telephone": SITE["phone_sales_href"],
         "email": SITE["email_sales"],
@@ -331,6 +371,7 @@ def render_footer() -> str:
         <p style="color:#a9b6c9;font-size:0.84rem;margin-top:0.5rem;">
           <strong>Virar Branch:</strong> {esc(SITE['branch_address'])}
         </p>
+        {render_social_links()}
       </div>
 
       <div>
@@ -444,7 +485,7 @@ def render_page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   {preload_tag}
-  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
   {schema_tags}
 </head>
 <body>

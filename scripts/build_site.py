@@ -20,6 +20,7 @@ from site_components import (
     render_cta_band,
     render_faqs,
     render_page,
+    render_social_links,
     service_schema,
 )
 
@@ -1781,6 +1782,10 @@ def build_contact() -> tuple[str, str]:
             <li>{CHECK_SVG}<span><strong>HR / Jobs Email:</strong> <a href="mailto:{esc(SITE['email_hr'])}" style="text-decoration:underline;">{esc(SITE['email_hr'])}</a></span></li>
           </ul>
           <p style="font-size:0.84rem;color:var(--ink-500);margin:1rem 0 0;padding-top:0.85rem;border-top:1px solid var(--border);"><strong>PSARA Verification:</strong> To prevent misuse or impersonation, our full licence number and watermarked copy are provided only through <strong>kundalsecurity.com</strong>, <a href="mailto:contact@kundalsecurity.com" style="text-decoration:underline;">contact@kundalsecurity.com</a>, or <a class="tabular" href="tel:+919892077653" style="text-decoration:underline;">+91 98920 77653</a>.</p>
+          <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);">
+            <div style="font-family:var(--font-display);font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy-900);margin-bottom:0.45rem;">Follow Us</div>
+            {render_social_links("light")}
+          </div>
         </div>
 
         <div class="clean-panel">

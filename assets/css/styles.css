@@ -1488,3 +1488,49 @@ a.area-chip:hover {
     padding-bottom: 66px;
   }
 }
+
+/* ---------- Social Media Links ---------- */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dce4f0;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.social-link:hover {
+  border-color: var(--brass-500);
+  background: rgba(197, 150, 60, 0.16);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--brass-500);
+  outline-offset: 2px;
+}
+
+.social-links--light .social-link {
+  border-color: var(--border);
+  background: #ffffff;
+  color: var(--navy-900);
+}
+
+.social-links--light .social-link:hover {
+  border-color: var(--brass-500);
+  background: var(--brass-soft);
+  color: var(--navy-900);
+}
+
