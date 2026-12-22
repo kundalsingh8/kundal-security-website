@@ -12,7 +12,7 @@ Fast, static, SEO-first B2B marketing website built to rank **kundalsecurity.com
 ## Site Structure (28 Pages)
 - `/` — Flagship Mumbai Security Guard Services homepage + interactive cost estimator
 - `/services/` + 7 dedicated service pages (Residential Society, Corporate Office, Industrial & Warehouse, Construction Site, Event & Bouncers, AI CCTV & Access Control, Facility Management)
-- `/locations/` + 5 hyper-local landing pages (Mumbai, Andheri West & Lokhandwala HQ, Virar/Vasai/Nalasopara, Thane & Bhiwandi, Pune)
+- `/locations/` + 5 hyper-local landing pages (Mumbai, Andheri West, Virar/Vasai/Nalasopara, Thane & Bhiwandi, Pune)
 - `/about/` — Company profile, CIN `U74999MH2018PTC309528`, compliance standards, offices
 - `/blog/` + 2 high-intent buyer guides (Mumbai Guard Cost Guide, PSARA Verification Checklist)
 - `/jobs/` + 4 job detail pages with `JobPosting` schema (cleanly separated from client lead flows)

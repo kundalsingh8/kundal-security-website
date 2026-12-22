@@ -97,7 +97,7 @@ SERVICES_DATA = [
 
 LOCATIONS_DATA = [
     ("/locations/security-services-in-mumbai/", "Mumbai (All Suburbs)", "Housing societies, corporate towers, malls & events"),
-    ("/locations/security-services-in-andheri-west/", "Andheri West & Lokhandwala", "Head Office zone — rapid site survey & backup guards"),
+    ("/locations/security-services-in-andheri-west/", "Andheri West", "Head Office zone — rapid site survey & backup guards"),
     ("/locations/security-services-in-virar/", "Virar, Vasai & Nalasopara", "Branch Office zone — residential & industrial hubs"),
     ("/locations/security-services-in-thane/", "Thane & Bhiwandi", "Commercial complexes, godowns & logistics parks"),
     ("/locations/security-services-in-pune/", "Pune", "IT parks, manufacturing units & gated communities"),
@@ -1116,9 +1116,9 @@ def build_all_location_pages() -> list[tuple[str, str]]:
         build_location_page(
             path="/locations/security-services-in-andheri-west/",
             rel_file="locations/security-services-in-andheri-west/index.html",
-            city="Andheri West & Lokhandwala",
-            h1="Security Guard Agency in Andheri West & Lokhandwala Complex",
-            title="Security Guard Services in Andheri West & Lokhandwala | Kundal Security HQ",
+            city="Andheri West",
+            h1="Security Guard Agency in Andheri West, Mumbai",
+            title="Security Guard Services in Andheri West | Kundal Security HQ",
             description="Local PSARA-compliant security guard agency headquartered in Lokhandwala Complex, Andheri West, Mumbai. Rapid guard deployment, CHS security, office guards & CCTV support.",
             lead="Our Head Office sits right inside RNA Arcade, Lokhandwala Complex — enabling same-day site surveys, close night supervision, and rapid backup guards across Andheri West.",
             about_paragraphs=[
@@ -1784,7 +1784,7 @@ def build_contact() -> tuple[str, str]:
 
         <div class="clean-panel">
           <span class="eyebrow">Mumbai Head Office</span>
-          <h3>Lokhandwala Complex, Andheri West</h3>
+          <h3>Andheri West, Mumbai</h3>
           <p style="margin-top:0.5rem;font-size:0.94rem;">{esc(SITE['hq_address'])}</p>
           <p style="font-size:0.88rem;color:var(--ink-500);margin-bottom:0.9rem;">Mon–Fri: 7:30 AM – 9:30 PM · Sat: 9:00 AM – 9:30 PM · Sun: 10:00 AM – 6:00 PM (24/7 Control Room)</p>
           <a class="text-link" href="https://maps.google.com/?q=RNA+Arcade+Lokhandwala+Complex+Andheri+West+Mumbai+400053" target="_blank" rel="noopener noreferrer">Open in Google Maps {ARROW_SVG}</a>
