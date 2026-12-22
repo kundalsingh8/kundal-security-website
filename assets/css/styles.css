@@ -422,16 +422,16 @@ ul, ol {
 }
 
 .brand__logo {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgba(15, 27, 45, 0.16));
+  filter: drop-shadow(0 1px 2px rgba(15, 27, 45, 0.12));
 }
 
 .site-footer .brand__logo {
-  width: 44px;
-  height: 44px;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.32));
 }
 
 .brand__text {
@@ -449,10 +449,10 @@ ul, ol {
 }
 
 .brand__sub {
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
   color: var(--ink-500);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.065em;
   text-transform: uppercase;
   margin-top: 2px;
 }

@@ -275,10 +275,10 @@ def render_header(active: str = "") -> str:
 <header class="site-header">
   <div class="container header__inner">
     <a class="brand" href="/" aria-label="Kundal Integrated Security Home">
-      <img class="brand__logo" src="/assets/images/kundal-logo.webp?v=3" alt="Kundal Integrated Security logo" width="44" height="44">
+      <img class="brand__logo" src="/assets/images/kundal-logo.webp?v=3" alt="Kundal Integrated Security logo" width="48" height="48">
       <span class="brand__text">
-        <span class="brand__name">Kundal Security</span>
-        <span class="brand__sub">Integrated Pvt. Ltd.</span>
+        <span class="brand__name">Kundal Integrated</span>
+        <span class="brand__sub">Security Pvt. Ltd.</span>
       </span>
     </a>
 
@@ -356,10 +356,10 @@ def render_footer() -> str:
     <div class="footer-grid">
       <div>
         <div class="brand" style="margin-bottom:1rem;">
-          <img class="brand__logo" src="/assets/images/kundal-logo.webp?v=3" alt="Kundal Integrated Security logo" width="42" height="42">
+          <img class="brand__logo" src="/assets/images/kundal-logo.webp?v=3" alt="Kundal Integrated Security logo" width="46" height="46">
           <span class="brand__text">
-            <span class="brand__name" style="color:#fff;">Kundal Security</span>
-            <span class="brand__sub" style="color:#a9b6c9;">Integrated Security Pvt. Ltd.</span>
+            <span class="brand__name" style="color:#fff;">Kundal Integrated</span>
+            <span class="brand__sub" style="color:#a9b6c9;">Security Pvt. Ltd.</span>
           </span>
         </div>
         <p style="color:#a9b6c9;max-width:340px;font-size:0.9rem;line-height:1.6;">
@@ -485,7 +485,7 @@ def render_page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   {preload_tag}
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
   {schema_tags}
 </head>
 <body>
