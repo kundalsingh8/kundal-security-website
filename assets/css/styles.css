@@ -1543,3 +1543,29 @@ a.area-chip:hover {
   color: var(--navy-900);
 }
 
+/* ---------- DPDP Consent Checkbox ---------- */
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.58rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ink-500);
+  cursor: pointer;
+}
+
+.consent-row input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--navy-900);
+}
+
+.consent-row a {
+  color: var(--navy-900);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+

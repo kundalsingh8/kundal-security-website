@@ -286,6 +286,7 @@ def render_client_form(default_service: str = "Residential Society Security", co
       <label for="f-notes-{esc(default_service[:6])}">Requirement Details</label>
       <textarea id="f-notes-{esc(default_service[:6])}" name="notes" rows="3" placeholder="Shift hours, lady guard need, CCTV integration, expected start date..."></textarea>
     </div>
+    <label class="consent-row" for="f-consent-{esc(default_service[:6])}"><input id="f-consent-{esc(default_service[:6])}" name="consent" type="checkbox" required><span>I agree to share these details via WhatsApp to receive a quotation or site-survey callback from Kundal Integrated Security Pvt. Ltd. (<a href="/privacy-policy/">Privacy Notice</a>).</span></label>
     <button class="btn btn--primary" type="submit" style="width:100%;">Request Free Quote via WhatsApp</button>
     <div class="form-status" role="status" aria-live="polite"></div>
     <p style="font-size:0.8rem;color:var(--ink-500);margin:0;">
@@ -1700,6 +1701,7 @@ def build_job_detail(j: dict) -> tuple[str, str]:
           <div class="field"><label for="j-loc">Current Area / City *</label><input id="j-loc" name="location" type="text" required placeholder="e.g., Andheri, Malad, Virar, Thane"></div>
           <div class="field"><label for="j-exp">Experience</label><select id="j-exp" name="experience"><option>Fresher (0–1 year)</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select></div>
           <div class="field"><label for="j-notes">Preferred Shift / Notes</label><textarea id="j-notes" name="notes" rows="2" placeholder="Day shift / Night shift / Documents ready"></textarea></div>
+          <label class="consent-row" for="j-consent"><input id="j-consent" name="consent" type="checkbox" required><span>I confirm I am 18+ and agree to share these details with HR for recruitment evaluation (<a href="/privacy-policy/">Privacy Notice</a>).</span></label>
           <button class="btn btn--whatsapp" type="submit" style="width:100%;">Send Application via WhatsApp HR</button>
           <div class="form-status" role="status" aria-live="polite"></div>
         </div>
@@ -1764,6 +1766,7 @@ def build_contact() -> tuple[str, str]:
                 <div class="field"><label for="cj-loc">Preferred Area *</label><input id="cj-loc" name="location" type="text" required placeholder="e.g., Andheri, Virar, Thane"></div>
                 <div class="field"><label for="cj-exp">Experience</label><select id="cj-exp" name="experience"><option>Fresher (0–1 yr)</option><option>1–3 yrs</option><option>3–5 yrs</option><option>5+ yrs</option></select></div>
               </div>
+              <label class="consent-row" for="cj-consent"><input id="cj-consent" name="consent" type="checkbox" required><span>I confirm I am 18+ and agree to share these details with HR for recruitment evaluation (<a href="/privacy-policy/">Privacy Notice</a>).</span></label>
               <button class="btn btn--whatsapp" type="submit" style="width:100%;">Submit to HR on WhatsApp</button>
               <div class="form-status" role="status" aria-live="polite"></div>
             </div>
@@ -1825,13 +1828,118 @@ def build_legal_page(path: str, rel_file: str, heading: str, title: str, paragra
     content = "".join(f"<h2>{esc(h)}</h2><p>{esc(p)}</p>" for h, p in paragraphs)
     body = f"""
 <section class="page-hero">
-  <div class="container">{render_breadcrumbs(crumbs)}<h1>{esc(heading)}</h1><p class="page-hero__lead">Last updated: December 21, 2026 · {esc(SITE['legal_name'])}</p></div>
+  <div class="container">{render_breadcrumbs(crumbs)}<h1>{esc(heading)}</h1><p class="page-hero__lead">Last updated: December 22, 2026 · {esc(SITE['legal_name'])}</p></div>
 </section>
 <section class="section"><div class="container"><article class="prose">{content}</article></div></section>
 """
     return (
         rel_file,
         render_page(path=path, title=title, description=f"{heading} for {SITE['legal_name']} ({SITE['domain']}).", body_html=body, schemas=[breadcrumb_schema(crumbs)]),
+    )
+
+
+
+def build_privacy_policy() -> tuple[str, str]:
+    path = "/privacy-policy/"
+    crumbs = [("Home", "/"), ("Privacy Notice", path)]
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    {render_breadcrumbs(crumbs)}
+    <span class="eyebrow" style="color:var(--brass-500);">DPDP Act, 2023 &amp; DPDP Rules, 2025 Ready</span>
+    <h1>Privacy Notice &amp; Data Protection</h1>
+    <p class="page-hero__lead">Last updated: December 22, 2026 · {esc(SITE['legal_name'])} (formerly Kundal Safety &amp; Home Management Pvt. Ltd. · CIN {esc(SITE['cin'])})</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="prose">
+      <p>This Privacy Notice explains how <strong>{esc(SITE['legal_name'])}</strong> (&ldquo;Kundal Security&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles personal data when you visit <strong>kundalsecurity.com</strong>, request a security quote, apply for a job, or interact with us as a client. It is structured to align with India&rsquo;s <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>, the <strong>DPDP Rules, 2025</strong>, and applicable IT Act rules.</p>
+
+      <h2>1. What This Marketing Website Does (and Does Not) Collect</h2>
+      <ul>
+        <li><strong>No advertising cookies or tracking pixels:</strong> We do not run third-party ad retargeting pixels, cross-site trackers, or pop-up cookie walls.</li>
+        <li><strong>No server-side form database:</strong> Quote and job forms on this website prepare a pre-filled <strong>WhatsApp</strong> message (on your device) so you stay in control before pressing Send. We do not silently store typed form entries on our website server.</li>
+        <li><strong>Privacy-safe click metrics:</strong> We may record anonymous, aggregate conversion events (such as button clicks or source page path, e.g. <em>Mumbai</em> vs. <em>Andheri West</em>) without collecting names, phone numbers, emails, or cookies.</li>
+      </ul>
+
+      <h2>2. Itemised Data Categories, Purpose &amp; Retention</h2>
+      <div class="table-wrap" style="margin:1.25rem 0;">
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Data Shared</th><th>Specific Purpose</th><th>Retention Period</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Client Quotes &amp; Surveys</strong></td>
+              <td>Name, phone/WhatsApp, email, society/company name, site area, staffing needs</td>
+              <td>Arrange site surveys, send quotations, execute service agreements &amp; billing</td>
+              <td>Inquiry only: up to 12 months; Active/past contracts: statutory tax &amp; audit period</td>
+            </tr>
+            <tr>
+              <td><strong>Job Applications (HR)</strong></td>
+              <td>Name, mobile, area, experience, shift preference, CV/resume emailed to HR</td>
+              <td>Recruitment evaluation, interview scheduling &amp; mandatory background/police verification if hired</td>
+              <td>Unselected CVs: 6–12 months (or deleted earlier on request); Hired staff: per labour &amp; PSARA rules</td>
+            </tr>
+            <tr>
+              <td><strong>Client Site Operations (KIS App)</strong></td>
+              <td>Visitor logs, resident approvals, guard attendance &amp; patrol scans under client contracts</td>
+              <td>Solely to deliver contracted security services on behalf of housing societies &amp; corporate clients (we act as a <em>Data Processor</em>)</td>
+              <td>Per client service agreement &amp; applicable legal/safety requirements</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Strict separation:</strong> Personal data collected inside client housing societies or corporate premises (such as visitor or resident records) is <strong>never</strong> reused for marketing, advertising, or sold to third parties.</p>
+
+      <h2>3. Third-Party Services You Interact With</h2>
+      <ul>
+        <li><strong>WhatsApp (Meta):</strong> When you click a WhatsApp button or submit a form that opens <code>wa.me</code>, your message is transmitted under WhatsApp&rsquo;s privacy terms.</li>
+        <li><strong>Email &amp; Phone:</strong> Direct emails to <code>{esc(SITE['email_sales'])}</code> or <code>{esc(SITE['email_hr'])}</code> and phone calls are handled on our business communication systems.</li>
+        <li><strong>Hosting &amp; Fonts:</strong> This static site is served over HTTPS via Vercel&rsquo;s CDN (which processes standard server security/IP logs) and loads typography from Google Fonts.</li>
+      </ul>
+
+      <h2>4. Your Rights as a Data Principal</h2>
+      <p>Under the DPDP Act, 2023 (and as applicable during phased enforcement through May 2027), you may request to:</p>
+      <ul>
+        <li><strong>Access</strong> a summary of the personal data we hold about you and how it is processed.</li>
+        <li><strong>Correct or update</strong> inaccurate or incomplete contact details.</li>
+        <li><strong>Erase / delete</strong> personal data that is no longer required for legal, contractual, or statutory purposes.</li>
+        <li><strong>Withdraw consent</strong> at any time by contacting our Privacy Desk (withdrawal does not affect past lawful processing).</li>
+        <li><strong>Nominate</strong> another individual to exercise your rights in the event of death or incapacity.</li>
+        <li><strong>Raise a grievance</strong> with us first — and approach the <strong>Data Protection Board of India</strong> if unresolved.</li>
+      </ul>
+
+      <h2>5. Children&rsquo;s Data (Under 18)</h2>
+      <p>Our website services and job recruitment are intended strictly for adults aged <strong>18 and above</strong>. We do not knowingly collect or process personal data of minors through this website.</p>
+
+      <h2>6. Security Safeguards &amp; Incident Response</h2>
+      <p>We serve this website exclusively over encrypted <strong>HTTPS/TLS</strong>, restrict internal access to inquiry emails and HR resumes to authorised staff, and keep sensitive company documents (such as our signed Maharashtra PSARA licence copy) offline rather than publicly downloadable. In the event of any confirmed personal data breach affecting you, we will notify affected individuals and applicable authorities within statutory timelines.</p>
+
+      <h2>7. Grievance Officer / Privacy Desk</h2>
+      <div class="clean-panel clean-panel--warm" style="margin-top:0.85rem;">
+        <p style="margin-bottom:0.45rem;"><strong>Entity:</strong> {esc(SITE['legal_name'])} (Data Fiduciary)</p>
+        <p style="margin-bottom:0.45rem;"><strong>Desk:</strong> Grievance Officer / Privacy Desk</p>
+        <p style="margin-bottom:0.45rem;"><strong>Email:</strong> <a href="mailto:{esc(SITE['email_sales'])}" style="text-decoration:underline;">{esc(SITE['email_sales'])}</a> (Subject: <em>&ldquo;Privacy / DPDP Request&rdquo;</em>)</p>
+        <p style="margin-bottom:0.45rem;"><strong>Phone:</strong> <a class="tabular" href="tel:{SITE['phone_sales_href']}" style="text-decoration:underline;">{esc(SITE['phone_sales'])}</a></p>
+        <p style="margin-bottom:0.45rem;"><strong>Postal Address:</strong> {esc(SITE['hq_address'])}</p>
+        <p style="font-size:0.88rem;color:var(--ink-500);margin:0;">Notice summary in Hindi or Marathi is available on request via email.</p>
+      </div>
+    </article>
+  </div>
+</section>
+"""
+    return (
+        "privacy-policy/index.html",
+        render_page(
+            path=path,
+            title="Privacy Notice & DPDP Data Protection | Kundal Integrated Security Pvt. Ltd.",
+            description="DPDP Act 2023 & DPDP Rules 2025 ready Privacy Notice for Kundal Integrated Security Pvt. Ltd.: data categories, retention, zero ad cookies, rights & Grievance Desk.",
+            body_html=body,
+            schemas=[breadcrumb_schema(crumbs)],
+        ),
     )
 
 
@@ -1902,17 +2010,7 @@ def build_all() -> None:
         build_jobs_hub(),
         *[build_job_detail(j) for j in JOBS_DATA],
         build_contact(),
-        build_legal_page(
-            "/privacy-policy/",
-            "privacy-policy/index.html",
-            "Privacy Policy",
-            "Privacy Policy | Kundal Integrated Security Pvt. Ltd.",
-            [
-                ("Information You Share", "When you contact Kundal Integrated Security Pvt. Ltd. for a site survey, quotation, or job application via phone, email, or WhatsApp, we use the details you submit solely to respond to your inquiry or evaluate employment applications."),
-                ("Data Protection & Third Parties", "We do not sell personal contact details or job applicant resumes to third parties. Information may be retained internally as needed for contract compliance, statutory verification, or recruitment records."),
-                ("Contact", f"For privacy questions or removal requests, write to {SITE['email_sales']} or call {SITE['phone_sales']}."),
-            ],
-        ),
+        build_privacy_policy(),
         build_legal_page(
             "/terms-of-use/",
             "terms-of-use/index.html",

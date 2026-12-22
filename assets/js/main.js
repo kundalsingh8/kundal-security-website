@@ -1,6 +1,7 @@
 /* ==========================================================================
    Kundal Integrated Security Pvt. Ltd. — Client Interactions
    Progressive enhancement only: all content & SEO text work without JS.
+   Privacy-first: zero cookies, zero ad pixels, zero PII sent to analytics.
    ========================================================================== */
 
 (function () {
@@ -8,6 +9,28 @@
 
   const WHATSAPP_SALES = "919892077653";
   const WHATSAPP_HR = "919892077653";
+  const PAGE_PATH = window.location.pathname || "/";
+
+  // 0. Privacy-friendly, zero-PII conversion tracker.
+  //    Works automatically with Vercel Web Analytics (window.va), Plausible,
+  //    or Umami if enabled later — without setting cookies or sending PII.
+  const track = (eventName, props) => {
+    const safeProps = Object.assign({ page: PAGE_PATH }, props || {});
+    try {
+      if (typeof window.va === "function") {
+        window.va("event", { name: eventName, data: safeProps });
+      }
+      if (typeof window.plausible === "function") {
+        window.plausible(eventName, { props: safeProps });
+      }
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName, safeProps);
+      }
+      window.dispatchEvent(new CustomEvent("kundal:track", { detail: { event: eventName, props: safeProps } }));
+    } catch (_err) {
+      // Analytics must never interrupt user actions
+    }
+  };
 
   // 1. Sticky header shadow on scroll
   const header = document.querySelector(".site-header");
@@ -27,7 +50,7 @@
     });
   }
 
-  // 3. Guard Cost Estimator (Homepage & Services)
+  // 3. Guard Cost Estimator (Homepage)
   const estForm = document.getElementById("quote-estimator");
   if (estForm) {
     const siteEl = document.getElementById("est-site");
@@ -49,8 +72,9 @@
     };
 
     const formatINR = (num) => "₹" + Math.round(num).toLocaleString("en-IN");
+    let estimatorTracked = false;
 
-    const updateEstimate = () => {
+    const updateEstimate = (isUserAction) => {
       const siteKey = siteEl.value || "residential";
       const cfg = baseRates[siteKey] || baseRates.residential;
       const guards = Math.max(1, Math.min(100, parseInt(guardsEl.value, 10) || 1));
@@ -89,23 +113,39 @@
         `• Guards Needed: ${guards}`,
         `• Shift Duration: ${shift} hours`,
         addons.length ? `• Add-ons: ${addons.join(", ")}` : null,
-        `• Website Estimate: ${rangeOut.textContent}`
+        `• Website Estimate: ${rangeOut.textContent}`,
+        `• Source Page: ${PAGE_PATH}`
       ].filter(Boolean).join("\n");
 
       waLink.href = `https://wa.me/${WHATSAPP_SALES}?text=${encodeURIComponent(msg)}`;
+
+      if (isUserAction && !estimatorTracked) {
+        estimatorTracked = true;
+        track("estimator_used", { site_type: siteKey, shift });
+      }
     };
 
     [siteEl, guardsEl, shiftEl, ladyEl, cctvEl, houseEl].forEach((el) => {
-      if (el) el.addEventListener("change", updateEstimate);
-      if (el && el.tagName === "INPUT" && el.type === "number") el.addEventListener("input", updateEstimate);
+      if (el) el.addEventListener("change", () => updateEstimate(true));
+      if (el && el.tagName === "INPUT" && el.type === "number") {
+        el.addEventListener("input", () => updateEstimate(true));
+      }
     });
-    updateEstimate();
+    waLink.addEventListener("click", () => {
+      track("estimator_whatsapp", { site_type: siteEl.value || "residential", shift: shiftEl.value || "12" });
+    });
+    updateEstimate(false);
   }
 
-  // 4. Lead / Site Survey Quote Form (Client Inquiries)
+  // 4. Lead / Site Survey Quote Form (Client Inquiries) & HR Job Forms
   document.querySelectorAll("form[data-inquiry-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
       const data = new FormData(form);
       const isJob = form.getAttribute("data-inquiry-form") === "job";
       const lines = isJob
@@ -117,7 +157,8 @@
             `• Phone: ${data.get("phone") || ""}`,
             `• Preferred Area: ${data.get("location") || "Mumbai"}`,
             `• Experience: ${data.get("experience") || "Fresher / Experienced"}`,
-            data.get("notes") ? `• Notes: ${data.get("notes")}` : null
+            data.get("notes") ? `• Notes: ${data.get("notes")}` : null,
+            `• Source Page: ${PAGE_PATH}`
           ]
         : [
             "Hello Kundal Integrated Security,",
@@ -128,17 +169,25 @@
             `• Service Needed: ${data.get("service") || "Security Guard Services"}`,
             `• Location: ${data.get("location") || "Mumbai"}`,
             data.get("guards") ? `• Approx Guards: ${data.get("guards")}` : null,
-            data.get("notes") ? `• Details: ${data.get("notes")}` : null
+            data.get("notes") ? `• Details: ${data.get("notes")}` : null,
+            `• Source Page: ${PAGE_PATH}`
           ];
 
       const phone = isJob ? WHATSAPP_HR : WHATSAPP_SALES;
       const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`;
 
+      // Track only non-personal event metadata
+      if (isJob) {
+        track("job_form_submit", { position: String(data.get("position") || "Security Guard") });
+      } else {
+        track("quote_form_submit", { service: String(data.get("service") || "Security Guard Services") });
+      }
+
       const status = form.querySelector(".form-status");
       if (status) {
         status.innerHTML = isJob
-          ? `Ready to send! <a href="${waUrl}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Open WhatsApp HR</a> or email your resume to <a href="mailto:hr@kundalsecurity.com" style="font-weight:700;text-decoration:underline;">hr@kundalsecurity.com</a>.`
-          : `Quote request prepared! <a href="${waUrl}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Send on WhatsApp now</a> for the fastest response, or call <a href="tel:+919892077653" style="font-weight:700;text-decoration:underline;">+91 98920 77653</a>.`;
+          ? `Ready to send! <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">Open WhatsApp HR</a> or email your resume to <a href="mailto:hr@kundalsecurity.com" style="font-weight:700;text-decoration:underline;">hr@kundalsecurity.com</a>.`
+          : `Quote request prepared! <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">Send on WhatsApp now</a> for the fastest response, or call <a href="tel:+919892077653" style="font-weight:700;text-decoration:underline;">+91 98920 77653</a>.`;
         status.classList.add("is-visible");
       }
 
@@ -161,6 +210,7 @@
           const match = filter === "all" || card.getAttribute("data-category") === filter;
           card.style.display = match ? "" : "none";
         });
+        track("job_filter_click", { category: filter || "all" });
       });
     });
   }
@@ -179,7 +229,23 @@
         document.querySelectorAll("[data-contact-panel]").forEach((panel) => {
           panel.style.display = panel.getAttribute("data-contact-panel") === target ? "" : "none";
         });
+        track("contact_tab_switch", { tab: target || "client" });
       });
     });
   }
+
+  // 7. Delegated zero-PII outbound conversion tracking (phone / WhatsApp / social)
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("tel:")) {
+      track("phone_click", { line: href.includes("7506361967") ? "ops" : "sales" });
+    } else if (href.includes("wa.me/") && link.id !== "est-whatsapp") {
+      const label = (link.textContent || "").toLowerCase();
+      track("whatsapp_click", { desk: label.includes("hr") || PAGE_PATH.startsWith("/jobs") ? "hr" : "sales" });
+    } else if (link.classList.contains("social-link")) {
+      track("social_click", { network: link.getAttribute("title") || "social" });
+    }
+  });
 })();
