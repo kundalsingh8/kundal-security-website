@@ -1848,7 +1848,7 @@ def build_privacy_policy() -> tuple[str, str]:
     {render_breadcrumbs(crumbs)}
     <span class="eyebrow" style="color:var(--brass-500);">DPDP Act, 2023 &amp; DPDP Rules, 2025 Ready</span>
     <h1>Privacy Notice &amp; Data Protection</h1>
-    <p class="page-hero__lead">Last updated: December 22, 2026 · {esc(SITE['legal_name'])} (formerly Kundal Safety &amp; Home Management Pvt. Ltd. · CIN {esc(SITE['cin'])})</p>
+    <p class="page-hero__lead">Last updated: December 23, 2026 · {esc(SITE['legal_name'])} (formerly Kundal Safety &amp; Home Management Pvt. Ltd. · CIN {esc(SITE['cin'])})</p>
   </div>
 </section>
 
@@ -1859,9 +1859,9 @@ def build_privacy_policy() -> tuple[str, str]:
 
       <h2>1. What This Marketing Website Does (and Does Not) Collect</h2>
       <ul>
-        <li><strong>No advertising cookies or tracking pixels:</strong> We do not run third-party ad retargeting pixels, cross-site trackers, or pop-up cookie walls.</li>
+        <li><strong>Consent-gated Google Analytics &amp; Ads:</strong> We use Google Tag (<code>{esc(SITE['google_tag_id'])}</code>, linked to Google Analytics 4 and Google Ads <code>{esc(SITE['google_ads_id'])}</code>) under <strong>Google Consent Mode v2</strong>. Analytics and advertising cookies are <strong>denied by default</strong> and are only set if you click <strong>Accept</strong>. Prior to consent, ad data redaction stays enabled and only aggregate, cookieless signals may be sent. You can change or withdraw your preference anytime via <strong>Cookie Settings</strong> in the footer.</li>
         <li><strong>No server-side form database:</strong> Quote and job forms on this website prepare a pre-filled <strong>WhatsApp</strong> message (on your device) so you stay in control before pressing Send. We do not silently store typed form entries on our website server.</li>
-        <li><strong>Privacy-safe click metrics:</strong> We may record anonymous, aggregate conversion events (such as button clicks or source page path, e.g. <em>Mumbai</em> vs. <em>Andheri West</em>) without collecting names, phone numbers, emails, or cookies.</li>
+        <li><strong>Zero-PII event measurement:</strong> When you click quote, call, WhatsApp, or job filter controls, our scripts only send non-personal event metadata (such as event name, service category, shift length, or page path) — never your name, phone number, email address, or typed notes.</li>
       </ul>
 
       <h2>2. Itemised Data Categories, Purpose &amp; Retention</h2>
@@ -1896,6 +1896,7 @@ def build_privacy_policy() -> tuple[str, str]:
 
       <h2>3. Third-Party Services You Interact With</h2>
       <ul>
+        <li><strong>Google Analytics 4 &amp; Google Ads (Google LLC):</strong> Used to understand traffic sources and measure inquiry clicks, governed by Google Consent Mode v2 (denied by default until accepted). Standard analytics/ad cookies are stored only after consent and cleared when declined via Cookie Settings.</li>
         <li><strong>WhatsApp (Meta):</strong> When you click a WhatsApp button or submit a form that opens <code>wa.me</code>, your message is transmitted under WhatsApp&rsquo;s privacy terms.</li>
         <li><strong>Email &amp; Phone:</strong> Direct emails to <code>{esc(SITE['email_sales'])}</code> or <code>{esc(SITE['email_hr'])}</code> and phone calls are handled on our business communication systems.</li>
         <li><strong>Hosting &amp; Fonts:</strong> This static site is served over HTTPS via Vercel&rsquo;s CDN (which processes standard server security/IP logs) and loads typography from Google Fonts.</li>
@@ -1907,7 +1908,7 @@ def build_privacy_policy() -> tuple[str, str]:
         <li><strong>Access</strong> a summary of the personal data we hold about you and how it is processed.</li>
         <li><strong>Correct or update</strong> inaccurate or incomplete contact details.</li>
         <li><strong>Erase / delete</strong> personal data that is no longer required for legal, contractual, or statutory purposes.</li>
-        <li><strong>Withdraw consent</strong> at any time by contacting our Privacy Desk (withdrawal does not affect past lawful processing).</li>
+        <li><strong>Withdraw consent</strong> at any time by using <strong>Cookie Settings</strong> in the footer (for analytics/ads cookies) or contacting our Privacy Desk (withdrawal does not affect past lawful processing).</li>
         <li><strong>Nominate</strong> another individual to exercise your rights in the event of death or incapacity.</li>
         <li><strong>Raise a grievance</strong> with us first — and approach the <strong>Data Protection Board of India</strong> if unresolved.</li>
       </ul>
@@ -1936,7 +1937,7 @@ def build_privacy_policy() -> tuple[str, str]:
         render_page(
             path=path,
             title="Privacy Notice & DPDP Data Protection | Kundal Integrated Security Pvt. Ltd.",
-            description="DPDP Act 2023 & DPDP Rules 2025 ready Privacy Notice for Kundal Integrated Security Pvt. Ltd.: data categories, retention, zero ad cookies, rights & Grievance Desk.",
+            description="DPDP Act 2023 & DPDP Rules 2025 ready Privacy Notice for Kundal Integrated Security Pvt. Ltd.: consent-gated Google Analytics & Ads, data categories, retention, rights & Grievance Desk.",
             body_html=body,
             schemas=[breadcrumb_schema(crumbs)],
         ),

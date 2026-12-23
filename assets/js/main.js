@@ -1,7 +1,7 @@
 /* ==========================================================================
    Kundal Integrated Security Pvt. Ltd. — Client Interactions
    Progressive enhancement only: all content & SEO text work without JS.
-   Privacy-first: zero cookies, zero ad pixels, zero PII sent to analytics.
+   DPDP-conscious: Google Consent Mode v2 denied by default, zero PII in events.
    ========================================================================== */
 
 (function () {
@@ -10,13 +10,17 @@
   const WHATSAPP_SALES = "919892077653";
   const WHATSAPP_HR = "919892077653";
   const PAGE_PATH = window.location.pathname || "/";
+  const CONSENT_KEY = "kis_analytics_consent";
 
-  // 0. Privacy-friendly, zero-PII conversion tracker.
-  //    Works automatically with Vercel Web Analytics (window.va), Plausible,
-  //    or Umami if enabled later — without setting cookies or sending PII.
+  // 0. Zero-PII conversion tracker.
+  //    Forwards non-personal event metadata to Google Tag (gtag / GA4 / Ads),
+  //    plus optional Vercel Web Analytics, Plausible, or Umami.
   const track = (eventName, props) => {
     const safeProps = Object.assign({ page: PAGE_PATH }, props || {});
     try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, safeProps);
+      }
       if (typeof window.va === "function") {
         window.va("event", { name: eventName, data: safeProps });
       }
@@ -247,5 +251,74 @@
     } else if (link.classList.contains("social-link")) {
       track("social_click", { network: link.getAttribute("title") || "social" });
     }
+  });
+
+  // 8. DPDP Consent Mode v2 Banner & Withdrawal Control
+  const banner = document.getElementById("cookie-banner");
+  const clearGoogleCookies = () => {
+    try {
+      const host = window.location.hostname || "";
+      const domains = ["", host];
+      const parts = host.split(".");
+      if (parts.length >= 2) {
+        domains.push("." + parts.slice(-2).join("."));
+      }
+      document.cookie.split(";").forEach((entry) => {
+        const name = entry.split("=")[0].trim();
+        if (/^(_ga|_gid|_gat|_gcl|_gac)/.test(name)) {
+          domains.forEach((d) => {
+            const dom = d ? `; domain=${d}` : "";
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dom}`;
+          });
+        }
+      });
+    } catch (_err) {
+      // Ignore cookie clearing errors in restricted environments
+    }
+  };
+
+  const applyConsent = (choice) => {
+    const granted = choice === "granted";
+    try {
+      localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
+    } catch (_err) {}
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        ad_storage: granted ? "granted" : "denied",
+        ad_user_data: granted ? "granted" : "denied",
+        ad_personalization: granted ? "granted" : "denied",
+        analytics_storage: granted ? "granted" : "denied"
+      });
+    }
+    if (!granted) {
+      clearGoogleCookies();
+    }
+    if (banner) {
+      banner.hidden = true;
+    }
+  };
+
+  if (banner) {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(CONSENT_KEY);
+    } catch (_err) {}
+    if (saved !== "granted" && saved !== "denied") {
+      banner.hidden = false;
+    }
+    banner.querySelectorAll("[data-consent-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyConsent(btn.getAttribute("data-consent-choice"));
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-open-consent]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!banner) return;
+      banner.hidden = false;
+      const firstAction = banner.querySelector("[data-consent-choice]");
+      if (firstAction) firstAction.focus();
+    });
   });
 })();

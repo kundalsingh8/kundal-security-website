@@ -17,7 +17,9 @@ SITE = {
     "psara_valid": "16/02/2026 – 15/02/2031",
     "psara_scope": "Entire State of Maharashtra",
     "psara_label": "PSARA Licensed — Maharashtra",
-    "today": "2026-12-22",
+    "today": "2026-12-23",
+    "google_tag_id": "GT-NSVCDPMQ",
+    "google_ads_id": "AW-17743705357",
     "phone_sales": "+91 98920 77653",
     "phone_sales_href": "+919892077653",
     "phone_sales_wa": "919892077653",
@@ -416,20 +418,66 @@ def render_footer() -> str:
 
     <div class="footer-bottom">
       <span>© 2026 {esc(SITE['legal_name'])} · CIN <span class="tabular">{esc(SITE['cin'])}</span> · PSARA Licensed (Maharashtra, Valid till Feb 2031).</span>
-      <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+      <span style="display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;">
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/terms-of-use/">Terms of Use</a>
+        <button type="button" class="footer-link-btn" data-open-consent>Cookie Settings</button>
         <a href="/sitemap.xml">Sitemap</a>
       </span>
     </div>
   </div>
 </footer>
 
+<aside class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Analytics and cookie preferences" aria-live="polite" hidden>
+  <p class="cookie-banner__text">We use Google Analytics &amp; Ads to measure inquiries. Analytics and ad cookies stay off unless you accept. <a href="/privacy-policy/">Privacy Notice</a></p>
+  <div class="cookie-banner__actions">
+    <button type="button" class="btn btn--outline-light btn--sm" data-consent-choice="denied">Decline</button>
+    <button type="button" class="btn btn--primary btn--sm" data-consent-choice="granted">Accept</button>
+  </div>
+</aside>
+
 <div class="mobile-action-bar" aria-label="Quick contact actions">
   <a class="btn btn--dark btn--sm tabular" href="tel:{SITE['phone_sales_href']}">Call Now</a>
   <a class="btn btn--whatsapp btn--sm" href="https://wa.me/{SITE['phone_sales_wa']}?text=Hello%20Kundal%20Integrated%20Security%2C%20I%20would%20like%20a%20quote." target="_blank" rel="noopener noreferrer">WhatsApp Quote</a>
 </div>
 """
+
+
+def render_google_tag() -> str:
+    tag_id = SITE.get("google_tag_id", "")
+    ads_id = SITE.get("google_ads_id", "")
+    if not tag_id:
+        return ""
+    ads_cfg = f'gtag("config", "{ads_id}");' if ads_id else ""
+    return f"""  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag("consent", "default", {{
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      functionality_storage: "granted",
+      security_storage: "granted",
+      wait_for_update: 500
+    }});
+    gtag("set", "ads_data_redaction", true);
+    try {{
+      if (localStorage.getItem("kis_analytics_consent") === "granted") {{
+        gtag("consent", "update", {{
+          ad_storage: "granted",
+          ad_user_data: "granted",
+          ad_personalization: "granted",
+          analytics_storage: "granted"
+        }});
+      }}
+    }} catch (_err) {{}}
+    gtag("js", new Date());
+    gtag("set", "linker", {{"domains": ["kundalsecurity.com"]}});
+    gtag("config", "{tag_id}");
+    {ads_cfg}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id={tag_id}"></script>"""
 
 
 def render_page(
@@ -483,9 +531,11 @@ def render_page(
   <meta name="twitter:image" content="{esc(img)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   {preload_tag}
-  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=8">
+{render_google_tag()}
   {schema_tags}
 </head>
 <body>
@@ -494,7 +544,7 @@ def render_page(
 {body_html}
 </main>
 {render_footer()}
-<script src="/assets/js/main.js?v=2" defer></script>
+<script src="/assets/js/main.js?v=3" defer></script>
 </body>
 </html>
 """
