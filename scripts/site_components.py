@@ -542,7 +542,7 @@ def render_page(
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   {preload_tag}
-  <link rel="stylesheet" href="/assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=9">
 {render_google_tag()}
   {schema_tags}
 </head>
@@ -552,7 +552,7 @@ def render_page(
 {body_html}
 </main>
 {render_footer()}
-<script src="/assets/js/main.js?v=3" defer></script>
+<script src="/assets/js/main.js?v=4" defer></script>
 </body>
 </html>
 """

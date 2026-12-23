@@ -1657,3 +1657,15 @@ a.area-chip:hover {
     justify-content: center;
   }
 }
+
+/* ---------- Anti-Spam Honeypot (invisible to humans & screen readers) ---------- */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+

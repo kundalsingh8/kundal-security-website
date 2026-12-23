@@ -151,6 +151,9 @@
       }
 
       const data = new FormData(form);
+      if (String(data.get("website") || "").trim() !== "") {
+        return;
+      }
       const isJob = form.getAttribute("data-inquiry-form") === "job";
       const lines = isJob
         ? [

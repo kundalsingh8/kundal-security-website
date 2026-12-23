@@ -13,6 +13,7 @@ from site_components import (
     ARROW_SVG,
     CHECK_SVG,
     SITE,
+    SOCIALS,
     breadcrumb_schema,
     esc,
     faq_schema,
@@ -259,6 +260,7 @@ def render_kis_section() -> str:
 def render_client_form(default_service: str = "Residential Society Security", compact: bool = False) -> str:
     return f"""
 <form class="clean-panel" data-inquiry-form="sales" aria-label="Request a free security quote">
+  <div class="hp-field" aria-hidden="true"><label>Company website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   <h3 style="margin-bottom:0.35rem;">{"Request a Free Site Survey" if not compact else "Get a Custom Quote"}</h3>
   <p style="font-size:0.9rem;color:var(--ink-500);margin-bottom:1.25rem;">Share your requirement for a tailored proposal and deployment timeline.</p>
   <div style="display:grid;gap:0.95rem;">
@@ -1939,6 +1941,7 @@ def build_job_detail(j: dict) -> tuple[str, str]:
       </div>
 
       <form class="clean-panel" data-inquiry-form="job" aria-label="Apply for job">
+        <div class="hp-field" aria-hidden="true"><label>Company website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <h3 style="margin-bottom:0.3rem;">Apply Directly to HR</h3>
         <p style="font-size:0.9rem;color:var(--ink-500);margin-bottom:1.15rem;">Fill in your basic details to send your application to HR on WhatsApp, or email your CV to <a href="mailto:{esc(SITE['email_hr'])}" style="text-decoration:underline;">{esc(SITE['email_hr'])}</a>.</p>
         <input type="hidden" name="position" value="{esc(j['title'])}">
@@ -2001,6 +2004,7 @@ def build_contact() -> tuple[str, str]:
 
         <div data-contact-panel="job" style="display:none;">
           <form class="clean-panel" data-inquiry-form="job" aria-label="Job application form">
+            <div class="hp-field" aria-hidden="true"><label>Company website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <h3 style="margin-bottom:0.35rem;">Apply Directly With HR</h3>
             <p style="font-size:0.9rem;color:var(--ink-500);margin-bottom:1.25rem;">Zero brokerage fees. Open roles for Security Guards, Lady Guards, Supervisors &amp; Housekeeping.</p>
             <div style="display:grid;gap:0.9rem;">
@@ -2312,6 +2316,48 @@ def build_all() -> None:
         f"Sitemap: {SITE['domain']}/sitemap.xml\n"
     )
     write("robots.txt", robots)
+
+    # llms.txt (AI assistant discovery & accurate citation summary)
+    svc_lines = "\n".join(
+        f"- [{svc['title']}]({SITE['domain']}{svc['slug']}): {svc['short']}"
+        for svc in SERVICES_DATA
+    )
+    loc_lines = "\n".join(
+        f"- [{name}]({SITE['domain']}{slug}): {meta}"
+        for slug, name, meta in LOCATIONS_DATA
+    )
+    social_lines = "\n".join(f"- {name}: {url}" for name, url, _ in SOCIALS)
+    llms_txt = (
+        f"# {SITE['legal_name']}\n\n"
+        f"> {SITE['tagline']}. Formerly Kundal Safety & Home Management Pvt. Ltd. (CIN: {SITE['cin']}). "
+        f"Operating in Mumbai and Maharashtra since {SITE['founded']}.\n\n"
+        "## Verified Compliance & Contact\n"
+        f"- Legal Name: {SITE['legal_name']} (formerly Kundal Safety & Home Management Pvt. Ltd.)\n"
+        f"- CIN: {SITE['cin']}\n"
+        f"- Maharashtra PSARA Licence: {SITE['psara_number']} (valid {SITE['psara_valid']}, {SITE['psara_scope']}; full serial shared privately upon verification)\n"
+        f"- Indicative Starting Rate: {SITE['starting_rate']}/guard/month (exact quote after free site survey)\n"
+        f"- Head Office: {SITE['hq_address']}\n"
+        f"- Virar Branch: {SITE['branch_address']}\n"
+        f"- Sales Phone / WhatsApp: {SITE['phone_sales']}\n"
+        f"- Operations Phone: {SITE['phone_ops']}\n"
+        f"- Sales Email: {SITE['email_sales']}\n"
+        f"- HR / Careers Email: {SITE['email_hr']}\n"
+        f"- Google Rating: {SITE['google_rating']}/5 ({SITE['google_reviews']} reviews)\n\n"
+        "## Security & Facility Services\n"
+        f"{svc_lines}\n\n"
+        "## Service Locations\n"
+        f"{loc_lines}\n\n"
+        "## Guides, Careers & Policies\n"
+        f"- [Security Guard Cost Guide (Mumbai)]({SITE['domain']}/blog/security-guard-cost-mumbai/)\n"
+        f"- [PSARA Verification Checklist]({SITE['domain']}/blog/how-to-choose-psara-security-agency-mumbai/)\n"
+        f"- [Careers & Security Guard Jobs]({SITE['domain']}/jobs/)\n"
+        f"- [About Company]({SITE['domain']}/about/)\n"
+        f"- [Contact & Free Site Survey]({SITE['domain']}/contact-us/)\n"
+        f"- [Privacy Notice (DPDP Act 2023 Ready)]({SITE['domain']}/privacy-policy/)\n\n"
+        "## Official Social Profiles\n"
+        f"{social_lines}\n"
+    )
+    write("llms.txt", llms_txt)
 
     # vercel.json (clean URLs, 301 redirects, security + cache headers)
     vercel_cfg = {
