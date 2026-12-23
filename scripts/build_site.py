@@ -101,8 +101,19 @@ LOCATIONS_DATA = [
     ("/locations/security-services-in-andheri-west/", "Andheri West", "Head Office zone — rapid site survey & backup guards"),
     ("/locations/security-services-in-virar/", "Virar, Vasai & Nalasopara", "Branch Office zone — residential & industrial hubs"),
     ("/locations/security-services-in-thane/", "Thane & Bhiwandi", "Commercial complexes, godowns & logistics parks"),
+    ("/locations/security-services-in-navi-mumbai/", "Navi Mumbai", "Vashi, Airoli IT parks, Belapur & Taloja MIDC"),
     ("/locations/security-services-in-pune/", "Pune", "IT parks, manufacturing units & gated communities"),
-    ("/locations/", "All Maharashtra Cities", "Navi Mumbai, Kalyan, Panvel, Palghar, Nashik & Nagpur"),
+    ("/locations/security-services-in-goregaon/", "Goregaon", "NESCO, Nirlon Knowledge Park, Gokuldham & Film City"),
+    ("/locations/security-services-in-malad/", "Malad", "Mindspace IT Park, Orlem, Evershine Nagar & Marve Rd"),
+    ("/locations/security-services-in-borivali/", "Borivali", "IC Colony, Shimpoli, Gorai, Eksar & Dahisar belt"),
+]
+
+HOMEPAGE_SUBURB_LINKS = [
+    ("/locations/security-services-in-borivali/", "Borivali"),
+    ("/locations/security-services-in-malad/", "Malad"),
+    ("/locations/security-services-in-goregaon/", "Goregaon"),
+    ("/locations/security-services-in-navi-mumbai/", "Navi Mumbai"),
+    ("/locations/", "All Maharashtra Locations"),
 ]
 
 
@@ -452,8 +463,12 @@ def build_home() -> tuple[str, str]:
     <div class="location-grid">
       {"".join(
           f'<a class="location-card" href="{esc(slug)}"><div><div class="location-card__name">{esc(name)}</div><div class="location-card__meta">{esc(meta)}</div></div><span class="text-link" style="margin-top:0.9rem;font-size:0.84rem;">Local Page {ARROW_SVG}</span></a>'
-          for slug, name, meta in LOCATIONS_DATA
+          for slug, name, meta in LOCATIONS_DATA[:6]
       )}
+    </div>
+    <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
+      <span style="font-size:0.84rem;font-weight:600;color:var(--ink-500);margin-right:0.25rem;">Also serving nearby hubs:</span>
+      {"".join(f'<a class="area-chip" href="{esc(slug)}" style="text-decoration:none;">{esc(label)}</a>' for slug, label in HOMEPAGE_SUBURB_LINKS)}
     </div>
   </div>
 </section>
@@ -965,7 +980,7 @@ def build_locations_hub() -> tuple[str, str]:
     <div class="location-grid">
       {"".join(
           f'<a class="location-card" href="{esc(slug)}"><div><div class="location-card__name">{esc(name)}</div><div class="location-card__meta">{esc(meta)}</div></div><span class="text-link" style="margin-top:0.9rem;font-size:0.84rem;">View Area Details {ARROW_SVG}</span></a>'
-          for slug, name, meta in LOCATIONS_DATA[:-1]
+          for slug, name, meta in LOCATIONS_DATA
       )}
     </div>
 
@@ -974,10 +989,10 @@ def build_locations_hub() -> tuple[str, str]:
       <p style="font-size:0.95rem;color:var(--ink-500);">We also deploy guards and industrial teams across surrounding MMR and Maharashtra cities:</p>
       <div class="area-chips">
         {"".join(f'<span class="area-chip">{esc(a)}</span>' for a in [
-            "Borivali", "Kandivali", "Malad", "Goregaon", "Jogeshwari", "Bandra / BKC", "Lower Parel",
-            "Dadar", "Powai", "Ghatkopar", "Chembur", "Navi Mumbai (Vashi/Airoli)", "Kalyan–Dombivli",
+            "Kandivali", "Dahisar", "Jogeshwari", "Bandra / BKC", "Lower Parel",
+            "Dadar", "Powai", "Ghatkopar", "Chembur", "Kalyan–Dombivli",
             "Mira Road & Bhayandar", "Vasai", "Nalasopara", "Palghar & Boisar", "Taloja MIDC",
-            "Panvel", "Nashik", "Chhatrapati Sambhajinagar", "Nagpur", "Kolhapur", "Satara"
+            "Panvel", "Kharghar", "Nashik", "Chhatrapati Sambhajinagar", "Nagpur", "Kolhapur", "Satara"
         ])}
       </div>
     </div>
@@ -1196,6 +1211,94 @@ def build_all_location_pages() -> list[tuple[str, str]]:
             faqs=[
                 ("Can one contract cover our offices in both Mumbai and Pune?", "Yes. Multi-location corporate and warehouse clients can standardize SOPs, billing, and digital attendance reporting across both Mumbai and Pune."),
                 ("Do you serve manufacturing plants in Chakan and Pimpri-Chinchwad?", "Yes, subject to headcount and site assessment, we deploy industrial guards and shift supervisors for manufacturing and logistics sites."),
+            ],
+        ),
+        build_location_page(
+            path="/locations/security-services-in-borivali/",
+            rel_file="locations/security-services-in-borivali/index.html",
+            city="Borivali",
+            h1="Security Guard Services in Borivali West & East, Mumbai",
+            title="Security Guard Services in Borivali West & East | Kundal Security",
+            description="Hire PSARA-licensed security guards in Borivali West & East for housing societies, schools, hospitals & shops. Covers IC Colony, Shimpoli, Gorai, Eksar & Dahisar.",
+            lead="Disciplined residential society guards, lady security officers, CCTV monitoring, and housekeeping support across Borivali West, Borivali East, and the Dahisar belt.",
+            about_paragraphs=[
+                "Borivali is home to thousands of cooperative housing societies, senior-friendly residential complexes, educational campuses, and busy retail corridors along Link Road, SV Road, and the Western Express Highway. Kundal Integrated Security Pvt. Ltd. deploys polite, background-verified guards trained in visitor logs, delivery management, parking discipline, and emergency escalation.",
+                "Because our Head Office in Andheri West and branch office in Virar West sit on the same Western Line corridor, Borivali clients benefit from quick site surveys, regular night-check supervision, and reliable reliever guards during leave or emergencies.",
+            ],
+            areas=["Borivali West", "Borivali East", "IC Colony", "Shimpoli", "Gorai 1, 2 & 3", "Eksar Road", "Magathane", "Nancy Colony", "Devipada", "National Park Belt", "Dahisar West & East", "Kandivali East"],
+            office_note=f"Served via Western Line corridor from our Andheri West HQ ({SITE['hq_address']}) & Virar West branch.",
+            phone=SITE["phone_sales"],
+            phone_href=SITE["phone_sales_href"],
+            faqs=[
+                ("Do you provide security guards for housing societies in IC Colony, Shimpoli, and Gorai?", "Yes. We manage gate security, visitor verification, vehicle logs, and night patrolling for cooperative housing societies and gated towers across Borivali West and East."),
+                ("Can you deploy both day/night guards and housekeeping staff in Borivali?", "Yes. Societies and commercial buildings can bundle PSARA-compliant security guarding with housekeeping and waste segregation under a single monthly invoice."),
+                ("How quickly can you conduct a site survey in Borivali?", "Site surveys in Borivali West, Borivali East, and Dahisar are typically arranged within 24 hours of your call or WhatsApp inquiry."),
+            ],
+        ),
+        build_location_page(
+            path="/locations/security-services-in-malad/",
+            rel_file="locations/security-services-in-malad/index.html",
+            city="Malad",
+            h1="Security Guard Services in Malad West & East — Mindspace & Societies",
+            title="Security Guard Services in Malad West & East | Kundal Security",
+            description="Verified security guards for Malad housing societies, Mindspace IT offices, retail malls & clinics. Covers Orlem, Evershine Nagar, Marve Road, Chincholi Bunder & Dindoshi.",
+            lead="From Mindspace corporate towers and Chincholi Bunder IT offices to residential societies in Orlem and Evershine Nagar, deploy PSARA-licensed teams backed by GPS attendance.",
+            about_paragraphs=[
+                "Malad mixes high-density corporate campuses like Mindspace and Nirlon-adjacent commercial spaces with large residential townships across Orlem, Evershine Nagar, Jankalyan Nagar, and Malad East. Our uniformed guards are briefed separately for corporate reception etiquette versus residential gate security.",
+                "Just minutes north of our Lokhandwala (Andheri West) Head Office, Malad sites receive hands-on supervisor visits, QR checkpoint night patrols, and trained lady security guards for offices, clinics, diagnostic centres, and retail outlets.",
+            ],
+            areas=["Malad West", "Malad East", "Mindspace IT Park", "Orlem", "Evershine Nagar", "Marve Road", "Chincholi Bunder", "Jankalyan Nagar", "Malwani", "Kurar Village", "Dindoshi", "Kandivali West"],
+            office_note=f"Head Office (Nearby Western Suburbs): {SITE['hq_address']}",
+            phone=SITE["phone_sales"],
+            phone_href=SITE["phone_sales_href"],
+            faqs=[
+                ("Do you provide corporate office and IT park security near Mindspace, Malad?", "Yes. We deploy access-control guards, reception/lobby officers, and lady security guards for offices, BPOs, and commercial buildings in Mindspace and Chincholi Bunder."),
+                ("What is the starting monthly rate for security guards in Malad?", "Indicative rates start from ₹16,500 per guard per month for residential sites and vary by 8-hour vs. 12-hour shifts, site risk, and add-on requirements."),
+                ("Are reliever guards available on short notice in Malad?", "Yes. Proximity to our Andheri West Head Office helps us arrange backup guards and field-officer checks promptly across Malad West and East."),
+            ],
+        ),
+        build_location_page(
+            path="/locations/security-services-in-goregaon/",
+            rel_file="locations/security-services-in-goregaon/index.html",
+            city="Goregaon",
+            h1="Security Guard & Event Security Services in Goregaon East & West",
+            title="Security Guard Services in Goregaon East & West | Kundal Security",
+            description="PSARA-licensed security guards in Goregaon for IT parks, housing societies, shoots & exhibitions. Covers NESCO, Nirlon Knowledge Park, Gokuldham, Aarey & Bangur Nagar.",
+            lead="Supporting corporate parks, high-rise townships, film/production shoots, and exhibitions across Goregaon East and Goregaon West — just north of our Andheri West HQ.",
+            about_paragraphs=[
+                "Goregaon is one of Mumbai's busiest commercial, exhibition, and residential hubs — spanning NESCO / Bombay Exhibition Centre, Nirlon Knowledge Park, Oberoi Commerz, Gokuldham, and Bangur Nagar. Kundal Integrated Security Pvt. Ltd. provides multi-shift corporate guarding, residential gate teams, and short-notice event security & crowd management.",
+                "Because Goregaon borders Andheri West, our field supervisors can inspect posts quickly, oversee exhibition/shoot shift changeovers, and support high-rise societies along Link Road, SV Road, and the Western Express Highway with verified paperwork and digital attendance tracking.",
+            ],
+            areas=["Goregaon East", "Goregaon West", "NESCO Exhibition Centre", "Nirlon Knowledge Park", "Gokuldham Colony", "Film City Belt", "Aarey Road", "Bangur Nagar", "Motilal Nagar", "Jawahar Nagar", "Pahadi Goregaon", "Jogeshwari East"],
+            office_note=f"Head Office (Adjacent to Goregaon): {SITE['hq_address']}",
+            phone=SITE["phone_sales"],
+            phone_href=SITE["phone_sales_href"],
+            faqs=[
+                ("Do you provide exhibition and event security near NESCO, Goregaon?", "Yes. We deploy uniformed event guards, lady security officers, and trained crowd-management staff/bouncers for exhibitions, corporate summits, and brand activations at NESCO and nearby venues."),
+                ("Can you manage large high-rise societies in Gokuldham and Goregaon West?", "Yes. We handle multi-gate residential societies with shift supervisors, visitor logs, CCTV monitoring support, and optional housekeeping teams."),
+                ("Do you offer security for film shoots and studios near Film City?", "Yes. We supply day/shift-based security guards and crowd control for production houses, shoots, and studio premises across Goregaon East."),
+            ],
+        ),
+        build_location_page(
+            path="/locations/security-services-in-navi-mumbai/",
+            rel_file="locations/security-services-in-navi-mumbai/index.html",
+            city="Navi Mumbai",
+            h1="Security Guard Services in Navi Mumbai — Vashi, Airoli, Belapur & Taloja",
+            title="Security Guard Services in Navi Mumbai | Vashi, Airoli & MIDC — Kundal Security",
+            description="PSARA-licensed security guards in Navi Mumbai for IT parks, housing societies, warehouses & MIDC factories. Covers Vashi, Airoli, Ghansoli, Nerul, Belapur, Kharghar & Taloja.",
+            lead="Serving Navi Mumbai's planned residential nodes, Airoli/Mahape IT corridors, CBD Belapur offices, and Taloja/Turbhe industrial belts with verified manpower.",
+            about_paragraphs=[
+                "Navi Mumbai requires security teams adaptable to wide gated societies, modern IT parks, cold-storage depots, and heavy MIDC manufacturing zones. Kundal Integrated Security Pvt. Ltd. deploys background-verified guards with clear post instructions covering visitor screening, vehicle/material challan checks, and night-perimeter patrolling.",
+                "Multi-site organizations operating across Mumbai, Thane, and Navi Mumbai can consolidate security guarding, lady guards, CCTV monitoring, and housekeeping under one Maharashtra-wide PSARA-licensed vendor with consistent reporting.",
+            ],
+            areas=["Vashi", "Airoli IT Park", "Ghansoli", "Kopar Khairane", "Mahape MIDC", "Turbhe", "Sanpada", "Nerul", "CBD Belapur", "Kharghar", "Panvel", "Taloja MIDC"],
+            office_note=f"Corporate Contracting & Supervision Desk: {SITE['hq_address']} (Dedicated Navi Mumbai deployment & field oversight)",
+            phone=SITE["phone_sales"],
+            phone_href=SITE["phone_sales_href"],
+            faqs=[
+                ("Do you provide security guards for IT parks in Airoli and Mahape?", "Yes. We deploy access-control guards, lobby reception officers, and lady security guards for corporate offices and IT/ITeS parks in Airoli, Ghansoli, and Mahape."),
+                ("Do you cover industrial factories and godowns in Taloja MIDC and Turbhe?", "Yes. We supply multi-shift industrial security guards and supervisors trained in inward/outward material logs, seal verification, and perimeter patrolling."),
+                ("Can housing societies in Vashi, Nerul, Kharghar, and Panvel request a quote?", "Yes. Contact our sales desk at +91 98920 77653 or use our WhatsApp quote form to schedule a free site survey anywhere in Navi Mumbai."),
             ],
         ),
     ]
